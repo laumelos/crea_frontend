@@ -1,0 +1,75 @@
+src/
+│
+├── assets/                # imagens, ícones, SVGs, etc
+│
+├── components/            # componentes reutilizáveis (botões, inputs, modais, tabelas)
+│   ├── ui/                # componentes genéricos (ex: Button, Input, Card, Modal, Table)
+│   ├── layout/            # Header, Footer, Sidebar, etc
+│   └── feedback/          # loaders, empty states, error messages
+│
+├── contexts/              # Context API (auth, theme, etc)
+│   └── AuthContext.tsx
+│
+├── hooks/                 # custom hooks (useAuth, useFetch, useLocalStorage)
+│
+├── layouts/               # layouts de páginas (AuthLayout, DashboardLayout)
+│
+├── pages/                 # páginas da aplicação
+│   ├── Login/
+│   │   ├── LoginPage.tsx
+│   │   ├── LoginForm.tsx
+│   │   └── styles.ts
+│   │
+│   ├── Dashboard/
+│   │   ├── index.tsx      # Tela inicial (cards de resumo)
+│   │   ├── components/
+│   │   │   ├── StatCard.tsx
+│   │   │   └── Charts.tsx
+│   │   └── hooks/
+│   │       └── useDashboardData.ts
+│   │
+│   ├── NovoAproveitamento/
+│   │   ├── index.tsx
+│   │   ├── components/
+│   │   │   ├── UploadField.tsx
+│   │   │   └── CourseSelect.tsx
+│   │   └── hooks/
+│   │       └── useUploadAnalysis.ts
+│   │
+│   ├── Aproveitamentos/
+│   │   ├── index.tsx
+│   │   ├── components/
+│   │   │   ├── AproveitamentoTable.tsx
+│   │   │   └── AproveitamentoRow.tsx
+│   │   └── hooks/
+│   │       └── useAproveitamentos.ts
+│   │
+│   ├── Historico/
+│   │   ├── index.tsx
+│   │   └── hooks/
+│   │       └── useHistorico.ts
+│   │
+│   └── Perfil/
+│       └── index.tsx
+│
+├── routes/
+│   ├── AppRoutes.tsx      # Define rotas protegidas e públicas
+│   └── PrivateRoute.tsx   # Wrapper para proteger rotas autenticadas
+│
+├── services/
+│   ├── api.ts             # Configuração base do Axios (ou Fetch)
+│   ├── authService.ts     # Login, logout, refresh token
+│   ├── aproveitamentoService.ts
+│   └── dashboardService.ts
+│
+├── styles/
+│   ├── global.ts          # Estilos globais
+│   └── theme.ts           # Cores, fontes, espaçamentos
+│
+├── utils/
+│   ├── formatDate.ts
+│   ├── formatStatus.ts
+│   └── handleError.ts
+│
+├── App.tsx
+└── main.tsx (ou index.tsx)
