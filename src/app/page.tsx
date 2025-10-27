@@ -1,11 +1,10 @@
+import PageHeader from "@/components/shared/layout/PageHeader";
 
-export default function Home() {
+export default function Dashboard() {
   return (
-    <div className="flex bg-amber-800 ">
-      <main className="flex w-full max-w-3xl flex-col items-center ">
-      
-      
-      </main>
-    </div>
-  );
+      <PageHeader  
+      title="Início" 
+      description="Aqui você acompanha o andamento dos aproveitamentos e visualiza indicadores gerais de desempenho." 
+      />
+    );
 }

@@ -20,12 +20,12 @@ export default function Sidebar(){
             >            
             <div className="flex flex-col w-full gap-16 items-center">
                 <span className={`flex h-10 w-full items-center justify-between ${collapsed ? "px-4" : "pr-8"}`}>
-                    <Image src={collapsed ? logoUnieuroMin : logoUnieuro} alt="Logo Unieuro" className={`transition-all duration-300 w-40 cursor-pointer ${collapsed ? "w-full" : "w-40"}` } onClick={() => setCollapsed(false)}/>
+                    <Image src={collapsed ? logoUnieuroMin : logoUnieuro} alt="Logo Unieuro" className={`transition-all duration-300 w-40 cursor-pointer h-10 ${collapsed ? "w-full" : "w-40"}` } onClick={() => setCollapsed(false)}/>
                     {!collapsed && (<PiSidebarSimple size={24} onClick={() => setCollapsed(!collapsed)} className="text-primary-300 cursor-pointer"/>)}
                 </span>
                 <nav className="flex flex-col w-full">
-                    <SidebarButton icon={<IoGridOutline />} label="Dashboard" path="/dashboard"  collapsed={collapsed}/>
-                    <SidebarButton icon={<IoPersonAddOutline />} label="Novo Aproveitamento" path="/novo-aproveitamento" collapsed={collapsed} />
+                    <SidebarButton icon={<IoGridOutline />} label="Dashboard" path="/dashboard"  collapsed={collapsed} />
+                    <SidebarButton icon={<IoPersonAddOutline />} label="Novo Aproveitamento" path="/novoAproveitamento" collapsed={collapsed} />
                     <SidebarButton icon={<IoFileTrayFullOutline />} label="Aproveitamentos" path="/aproveitamentos" collapsed={collapsed} />
                     <SidebarButton icon={<PiClockCounterClockwise />} label="Histórico" path="/historico" collapsed={collapsed} />
                 </nav>
