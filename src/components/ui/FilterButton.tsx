@@ -30,9 +30,9 @@ export function FilterMenu({ onChangeFilters }: FilterMenuProps) {
         onClick={() => setIsOpen(!isOpen)}
         className="
           flex items-center gap-2
-          border border-gray-300 bg-white text-primary-300!
+          border border-gray-200 bg-white text-primary-300!
           px-2 py-1 rounded-sm
-          hover:bg-gray-100 active:scale-95
+          hover:border-primary-300 active:scale-95
           transition-all duration-150
         "
       >

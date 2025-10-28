@@ -40,7 +40,7 @@ h2{
   color: var(--color-primary-300);
 }
 
-h3, p, button{
+h3, p, button, input{
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-primary-600);

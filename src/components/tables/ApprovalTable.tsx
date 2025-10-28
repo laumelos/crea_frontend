@@ -22,6 +22,7 @@ interface ApprovalTableProps {
     orderBy: string;
     orderDirection: string;
     status: string[];
+    searchTerm: string;
   };
 }
 
@@ -30,47 +31,82 @@ interface Request {
   curso: string
   dataSolicitacao: string
   prazoAnalise: string
-  status: Status
+  analise?: boolean
 }
 
 const requests: Request[] = [
   {
-    nome: "Nome do aluno ingressante",
+    nome: "Fulano",
     curso: "Medicina",
     dataSolicitacao: "15/09/2025",
     prazoAnalise: "24/09/2025",
-    status: "pendente",
   },
   {
-    nome: "Nome do aluno ingressante",
+    nome: "Laura Silva",
     curso: "Medicina",
     dataSolicitacao: "16/09/2025",
     prazoAnalise: "25/09/2025",
-    status: "pendente",
   },
   {
-    nome: "Nome do aluno ingressante",
+    nome: "Laura Melo",
     curso: "Medicina",
     dataSolicitacao: "18/10/2025",
     prazoAnalise: "27/10/2025",
-    status: "atrasado",
+  },
+  {
+    nome: "Pessoa",
+    curso: "Medicina",
+    dataSolicitacao: "15/09/2025",
+    prazoAnalise: "24/09/2025",
+  },
+  {
+    nome: "Teste",
+    curso: "Medicina",
+    dataSolicitacao: "28/10/2025",
+    prazoAnalise: "03/11/2025",
+  },
+  {
+    nome: "Aluno",
+    curso: "Medicina",
+    dataSolicitacao: "20/10/2025",
+    prazoAnalise: "30/10/2025",
   },
 ]
 
 export function ApprovalTable({ filters }: ApprovalTableProps) {
 
+  function getStatus(req: Request): Status {
+  const prazoDate = new Date(req.prazoAnalise.split("/").reverse().join("-"));
+  const today = new Date();
+
+  if (req.analise) return "concluido";
+  if (prazoDate < today) return "atrasado";
+  return "pendente";
+}
+
+
   let filteredRequests = [...requests];
 
   if (filters.status.length > 0) {
-    filteredRequests = filteredRequests.filter((r) => filters.status.includes(r.status));
+    filteredRequests = filteredRequests.filter((r) => filters.status.includes(getStatus(r)));
   }
 
+  if (filters.searchTerm) {
+  const term = filters.searchTerm.toLowerCase();
+  filteredRequests = filteredRequests.filter((r) =>
+    r.nome.toLowerCase().includes(term)
+  );
+}
+
   filteredRequests.sort((a, b) => {
-    const field = filters.orderBy === "requestDate" ? "dataSolicitacao" : "prazoAnalise";
-    const dateA = new Date(a[field].split("/").reverse().join("-"));
-    const dateB = new Date(b[field].split("/").reverse().join("-"));
-    return filters.orderDirection === "desc" ? +dateB - +dateA : +dateA - +dateB;
-  });
+  const field = filters.orderBy === "requestDate" ? "dataSolicitacao" : "prazoAnalise";
+  const dateA = new Date(a[field].split("/").reverse().join("-"));
+  const dateB = new Date(b[field].split("/").reverse().join("-"));
+  return filters.orderDirection === "desc" ? +dateB - +dateA : +dateA - +dateB;
+});
+
+
+
 
   return (
     <div className="rounded-md border border-gray-200 overflow-hidden">
@@ -95,7 +131,7 @@ export function ApprovalTable({ filters }: ApprovalTableProps) {
                 <TableCell>{request.dataSolicitacao}</TableCell>
                 <TableCell>{request.prazoAnalise}</TableCell>
                 <TableCell>
-                  <StatusTag status={request.status} />
+                  <StatusTag status={getStatus(request)} />
                 </TableCell>
                 <TableCell className="text-right">
                   <Button label="Analisar" size="sm" icon buttonIcon="search" />

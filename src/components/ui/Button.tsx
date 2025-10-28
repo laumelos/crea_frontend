@@ -35,7 +35,7 @@ export function Button({
 
   // estado ativo/inativo
   const stateClasses = active
-    ? "bg-primary-500 text-primary-50! hover:opacity-90"
+    ? "bg-primary-500 text-primary-50! hover:scale-102"
     : "bg-primary-200 text-primary-300 cursor-not-allowed"
 
   return (

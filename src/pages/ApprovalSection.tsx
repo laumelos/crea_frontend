@@ -1,16 +1,26 @@
 "use client";
 
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import {ApprovalTable} from "@/components/tables/ApprovalTable";
 import PageHeader from "@/components/shared/layout/PageHeader";
 import {Toolbar} from "@/components/ui/Toolbar";
 export default function ApprovalSection() {
+  
     const [filters, setFilters] = useState({
-      orderBy: "requestDate",
-      orderDirection: "desc",
-      status: [] as string[],
+      orderBy: "prazoAnalise",
+      orderDirection: "asc",
+      status: [],
+      searchTerm: "",
     });
 
+    useEffect(() => {
+      setFilters({
+        orderBy: "prazoAnalise",
+        orderDirection: "asc",
+        status: [],
+        searchTerm: "",
+      });
+    }, []);
     return (
         <div className="space-y-12">
         <PageHeader  
