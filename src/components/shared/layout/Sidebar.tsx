@@ -24,7 +24,7 @@ export default function Sidebar(){
                     {!collapsed && (<PiSidebarSimple size={24} onClick={() => setCollapsed(!collapsed)} className="text-primary-300 cursor-pointer"/>)}
                 </span>
                 <nav className="flex flex-col w-full">
-                    <SidebarButton icon={<IoGridOutline />} label="Dashboard" path="/dashboard"  collapsed={collapsed} />
+                    <SidebarButton icon={<IoGridOutline />} label="Dashboard" path="/"  collapsed={collapsed} />
                     <SidebarButton icon={<IoPersonAddOutline />} label="Novo Aproveitamento" path="/novoAproveitamento" collapsed={collapsed} />
                     <SidebarButton icon={<IoFileTrayFullOutline />} label="Aproveitamentos" path="/aproveitamentos" collapsed={collapsed} />
                     <SidebarButton icon={<PiClockCounterClockwise />} label="Histórico" path="/historico" collapsed={collapsed} />
