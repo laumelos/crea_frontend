@@ -62,7 +62,7 @@ export default function Sidebar() {
           <SidebarButton
             icon={<IoGridOutline />}
             label="Dashboard"
-            path="/dashboard"
+            path="/"
             collapsed={collapsed}
           />
           <SidebarButton

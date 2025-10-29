@@ -25,6 +25,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${dmSans.variable} font-sans antialiased flex w-full h-screen bg-primary-200`}
+        cz-shortcut-listen="true"
       >
         <Sidebar />
         <div className="flex flex-col h-screen space-between flex-1 ">

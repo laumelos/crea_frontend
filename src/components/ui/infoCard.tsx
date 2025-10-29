@@ -3,6 +3,7 @@
 import { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Button } from "./Button";
 
 type IconVariant = "warning" | "danger" | "success" | "neutral";
 
@@ -62,26 +63,28 @@ export default function InfoCard({
         )}
       </div>
 
-      <div className="mt-6 flex items-center gap-6">
+      <div className="mt-6 flex items-center gap-6 justify-between">
         <div className="text-5xl font-semibold text-gray-800 leading-none">
           {value}
         </div>
 
         {href ? (
-          <Link
-            href={href}
-            className={`inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 transition-colors text-base ${buttonClassName}`}
-          >
-            {ButtonInner}
-          </Link>
+          <Link href={href} className={buttonClassName}>
+            <Button
+              label={actionText}
+              icon={true}
+              buttonIcon="arrow"
+              size="lg"
+            />
+        </Link>
         ) : (
-          <button
-            type="button"
+          <Button
+            label={actionText}
+            icon={true}
+            buttonIcon="arrow"
+            size="lg"
             onClick={onAction}
-            className={`inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 transition-colors text-base ${buttonClassName}`}
-          >
-            {ButtonInner}
-          </button>
+          />
         )}
       </div>
     </div>

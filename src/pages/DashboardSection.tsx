@@ -18,12 +18,12 @@ export default function DashboardPage() {
           value={8}
           icon={<Clock className="h-5 w-5" />}
           iconVariant="warning"
-          href="/aproveitamentos?status=pendente"
+          href="/approval"
         />
 
         <InfoCard
           title="Aproveitamentos concluídos"
-          value={34}
+          value={24}
           icon={<CircleCheck className="h-5 w-5" />}
           iconVariant="success"
           href="/aproveitamentos?status=concluido"
@@ -31,10 +31,10 @@ export default function DashboardPage() {
 
         <InfoCard
           title="Aproveitamentos em atraso"
-          value="24"
+          value={3}
           icon={<CircleAlert className="h-5 w-5" />}
           iconVariant="danger"
-          href="/indicadores"
+          href="/approval"
         />
       </div>
     </div>
