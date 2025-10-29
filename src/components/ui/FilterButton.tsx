@@ -8,8 +8,9 @@ import { StatusTag } from "@/components/ui/StatusTag";
 
 interface FilterMenuProps {
   onChangeFilters: (filters: any) => void;
+  sectionStatus: "history" | "approval";
 }
-export function FilterMenu({ onChangeFilters }: FilterMenuProps) {
+export function FilterMenu({ onChangeFilters, sectionStatus }: FilterMenuProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [filters, setFilters] = useState({
     orderBy: "requestDate",
@@ -97,10 +98,11 @@ export function FilterMenu({ onChangeFilters }: FilterMenuProps) {
               </label>
             </div>
           </div>
-          <div className="flex gap-8 items-end justify-between">
+          <div className={`w-full flex gap-8 items-end ${(sectionStatus=="approval") ? "justify-end" : "justify-between"}`} >
+            {sectionStatus=="approval" &&
             <div className="flex flex-col gap-2">
               <p className="text-primary-600 mb-2">Status</p>
-              {["concluido", "pendente", "atrasado"].map((status) => (
+              {["pendente", "atrasado"].map((status) => (
                 <label key={status} className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
@@ -116,7 +118,8 @@ export function FilterMenu({ onChangeFilters }: FilterMenuProps) {
                 </label>
               ))}
             </div>
-            <div className="flex flex-row gap-2 h-10">
+            }
+            <div className="w-full justify-end flex flex-row gap-2 h-10">
               <button
                 className="flex items-center justify-center rounded-sm w-10 bg-primary-200 text-primary-600"
                 onClick={() => {

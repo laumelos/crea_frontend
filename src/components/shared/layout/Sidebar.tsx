@@ -74,13 +74,13 @@ export default function Sidebar() {
           <SidebarButton
             icon={<IoFileTrayFullOutline />}
             label="Aproveitamentos"
-            path="/approval"
+            path="/aproveitamentos"
             collapsed={collapsed}
           />
           <SidebarButton
             icon={<PiClockCounterClockwise />}
             label="Histórico"
-            path="/historico"
+            path="/historicoDeAproveitamentos"
             collapsed={collapsed}
           />
         </nav>

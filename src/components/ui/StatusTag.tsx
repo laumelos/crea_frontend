@@ -15,7 +15,7 @@ export function StatusTag({ status, label }: StatusTagProps) {
       className={`
         inline-flex items-center justify-center
         rounded-sm text-sm w-36
-        px-3 py-1 text-base border-[1px]
+        px-3 py-1 border
         ${statusStyles[status]}
       `}
     >

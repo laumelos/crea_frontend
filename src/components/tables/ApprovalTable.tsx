@@ -40,36 +40,49 @@ const requests: Request[] = [
     curso: "Medicina",
     dataSolicitacao: "15/09/2025",
     prazoAnalise: "24/09/2025",
+    analise: false,
   },
   {
     nome: "Laura Silva",
     curso: "Medicina",
     dataSolicitacao: "16/09/2025",
     prazoAnalise: "25/09/2025",
+    analise: false,
   },
   {
     nome: "Laura Melo",
     curso: "Medicina",
     dataSolicitacao: "18/10/2025",
     prazoAnalise: "27/10/2025",
+    analise: true,
   },
   {
     nome: "Pessoa",
     curso: "Medicina",
     dataSolicitacao: "15/09/2025",
     prazoAnalise: "24/09/2025",
+    analise: false,
   },
   {
     nome: "Teste",
     curso: "Medicina",
     dataSolicitacao: "28/10/2025",
     prazoAnalise: "03/11/2025",
+    analise: false,
   },
   {
     nome: "Aluno",
     curso: "Medicina",
     dataSolicitacao: "20/10/2025",
     prazoAnalise: "30/10/2025",
+    analise: true,
+  },
+  {
+    nome: "Teste",
+    curso: "Medicina",
+    dataSolicitacao: "28/10/2025",
+    prazoAnalise: "03/11/2025",
+    analise: true,
   },
 ]
 
@@ -104,9 +117,6 @@ export function ApprovalTable({ filters }: ApprovalTableProps) {
   const dateB = new Date(b[field].split("/").reverse().join("-"));
   return filters.orderDirection === "desc" ? +dateB - +dateA : +dateA - +dateB;
 });
-
-
-
 
   return (
     <div className="rounded-md border border-gray-200 overflow-hidden">
