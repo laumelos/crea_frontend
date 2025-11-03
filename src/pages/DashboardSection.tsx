@@ -26,7 +26,7 @@ export default function DashboardPage() {
           value={24}
           icon={<CircleCheck className="h-5 w-5" />}
           iconVariant="success"
-          href="/aproveitamentos?status=concluido"
+          href="/historicoDeAproveitamentos"
         />
 
         <InfoCard
