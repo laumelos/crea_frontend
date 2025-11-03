@@ -13,7 +13,7 @@ interface SidebarButtonProps {
 export default function SidebarButton({ icon, label, path, collapsed }: SidebarButtonProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const isActive = pathname === path || (pathname === "/" && path === "/dashboard");
+  const isActive = pathname === path || (pathname === "/" && path === "/");
 
   return (
     <button
