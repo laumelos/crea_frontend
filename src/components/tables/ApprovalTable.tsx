@@ -44,7 +44,7 @@ const requests: Request[] = [
     nome: "Fulano",
     curso: "Medicina",
     dataSolicitacao: "15/09/2025",
-    prazoAnalise: "24/09/2025",
+    prazoAnalise: "24/12/2025",
     analise: false,
   },
   {
@@ -65,7 +65,7 @@ const requests: Request[] = [
     nome: "Pessoa",
     curso: "Medicina",
     dataSolicitacao: "15/09/2025",
-    prazoAnalise: "24/09/2025",
+    prazoAnalise: "24/12/2025",
     analise: false,
   },
   {
@@ -86,7 +86,7 @@ const requests: Request[] = [
     nome: "Teste",
     curso: "Medicina",
     dataSolicitacao: "28/10/2025",
-    prazoAnalise: "03/11/2025",
+    prazoAnalise: "03/12/2025",
     analise: true,
   },
 ]

@@ -59,8 +59,8 @@
 
 
 
-import { IoSearch } from "react-icons/io5";
-import { PiArrowUpRight } from "react-icons/pi";
+import { IoDownloadOutline, IoEyeOutline, IoSearch } from "react-icons/io5";
+import { PiArrowUpRight, PiFileMagnifyingGlass } from "react-icons/pi";
 
 type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl" | "full";
 type ButtonWidth = "auto" | "full";
@@ -73,7 +73,7 @@ interface ButtonProps {
   active?: boolean;
   type?: ButtonType;
   icon?: boolean;
-  buttonIcon?: "search" | "arrow";
+  buttonIcon?: ButtonIcon;
   size?: ButtonSize;
   width?: ButtonWidth;
   disabled?: boolean;
