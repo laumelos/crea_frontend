@@ -1,0 +1,27 @@
+"use client";
+import { createContext, useContext, useState } from "react";
+
+type PageType = "approval" | "history";
+
+interface ApprovalPageContextProps {
+  currentPage: PageType;
+  setCurrentPage: (page: PageType) => void;
+}
+
+const ApprovalPageContext = createContext<ApprovalPageContextProps | undefined>(undefined);
+
+export function ApprovalPageProvider({ children }: { children: React.ReactNode }) {
+  const [currentPage, setCurrentPage] = useState<PageType>("approval");
+
+  return (
+    <ApprovalPageContext.Provider value={{ currentPage, setCurrentPage }}>
+      {children}
+    </ApprovalPageContext.Provider>
+  );
+}
+
+export function useApprovalPage() {
+  const context = useContext(ApprovalPageContext);
+  if (!context) throw new Error("useApprovalPage deve ser usado dentro de ApprovalPageProvider");
+  return context;
+}

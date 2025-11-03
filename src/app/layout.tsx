@@ -3,7 +3,7 @@ import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/shared/layout/Sidebar";
 import Footer from "@/components/shared/layout/Footer";
-
+import { ApprovalPageProvider } from "@/context/ApprovalPageContext";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],

@@ -5,12 +5,14 @@ import { PiArrowCounterClockwise } from "react-icons/pi";
 import { IoFunnelOutline } from "react-icons/io5";
 import { Button } from "@/components/ui/Button";
 import { StatusTag } from "@/components/ui/StatusTag";
+import { useApprovalPage } from "@/context/ApprovalPageContext";
 
 interface FilterMenuProps {
   onChangeFilters: (filters: any) => void;
-  sectionStatus: "history" | "approval";
+
 }
-export function FilterMenu({ onChangeFilters, sectionStatus }: FilterMenuProps) {
+export function FilterMenu({ onChangeFilters,  }: FilterMenuProps) {
+  const { currentPage } = useApprovalPage();
   const [isOpen, setIsOpen] = useState(false)
   const [filters, setFilters] = useState({
     orderBy: "requestDate",
@@ -98,8 +100,8 @@ export function FilterMenu({ onChangeFilters, sectionStatus }: FilterMenuProps) 
               </label>
             </div>
           </div>
-          <div className={`w-full flex gap-8 items-end ${(sectionStatus=="approval") ? "justify-end" : "justify-between"}`} >
-            {sectionStatus=="approval" &&
+          <div className={`w-full flex gap-8 items-end ${(currentPage=="approval") ? "justify-end" : "justify-between"}`} >
+            {currentPage=="approval" &&
             <div className="flex flex-col gap-2">
               <p className="text-primary-600 mb-2">Status</p>
               {["pendente", "atrasado"].map((status) => (
