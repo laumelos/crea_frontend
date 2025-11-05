@@ -59,17 +59,21 @@
 
 
 
-import { IoSearch } from "react-icons/io5";
-import { PiArrowUpRight } from "react-icons/pi";
+import { IoDownloadOutline, IoEyeOutline, IoSearch } from "react-icons/io5";
+import { PiArrowUpRight, PiFileMagnifyingGlass } from "react-icons/pi";
 
 type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl" | "full";
 type ButtonWidth = "auto" | "full";
+type ButtonIcon= "search" | "arrow" | "see" | "docSearch" | "download";
+type ButtonType= "primary" | "secondary";
+
 
 interface ButtonProps {
   label: string;
   active?: boolean;
+  type?: ButtonType;
   icon?: boolean;
-  buttonIcon?: "search" | "arrow";
+  buttonIcon?: ButtonIcon;
   size?: ButtonSize;
   width?: ButtonWidth;
   disabled?: boolean;
@@ -79,7 +83,7 @@ interface ButtonProps {
 
 export function Button({
   label,
-  active = true,
+  type = "primary",
   icon = false,
   buttonIcon,
   size = "lg",
@@ -89,11 +93,17 @@ export function Button({
   className = "",
 }: ButtonProps) {
   const IconComponent =
-    buttonIcon === "search"
+       buttonIcon === "search"
       ? IoSearch
       : buttonIcon === "arrow"
       ? PiArrowUpRight
-      : null;
+      : buttonIcon === "see"
+      ? IoEyeOutline
+      : buttonIcon === "docSearch"
+      ? PiFileMagnifyingGlass
+       : buttonIcon === "download"
+      ? IoDownloadOutline
+      : null
 
   // Mapa de tamanhos
   const sizeClassesMap: Record<ButtonSize, string> = {
@@ -114,18 +124,19 @@ export function Button({
   // Largura
   const widthClasses = width === "full" ? "w-full" : "w-auto";
 
-  // Estado ativo/inativo
-  const stateClasses = active
+  // estado ativo/inativo
+  const stateClasses = (type=="primary")
     ? "bg-primary-500 text-primary-50! hover:scale-102"
-    : "bg-primary-200 text-primary-300 cursor-not-allowed";
+    : "bg-primary-200 text-primary-300!"
+
 
   return (
     <button
       onClick={onClick}
-      disabled={disabled || !active}
+      disabled={disabled}
       className={`
         flex items-center justify-center gap-2
-        font-medium rounded-sm
+        font-medium rounded-sm w-max
         transition-all duration-150 cursor-pointer
         ${sizeClasses}
         ${widthClasses}
