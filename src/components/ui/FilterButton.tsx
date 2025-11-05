@@ -18,10 +18,54 @@ export function FilterMenu({ onChangeFilters, sectionStatus }: FilterMenuProps) 
     status: [] as string[],
   });
 
+<<<<<<< Updated upstream
   function handleFilterChange(newFilters: Partial<typeof filters>) {
     const updated = { ...filters, ...newFilters };
     setFilters(updated);
     onChangeFilters(updated);
+=======
+  useEffect(() => {
+    if (currentPage === "approval") {
+      setFilters({
+        orderBy: "requestDate",
+        orderDirection: "desc",
+        status: ["pendente", "atrasado"],
+      });
+    } else if (currentPage === "history") {
+      setFilters({
+        orderBy: "requestDate",
+        orderDirection: "desc",
+        status: ["concluido"],
+      });
+    }
+  }, [currentPage]);
+
+  function handleFilterChange(newFilters: Partial<typeof filters>) {
+    setFilters((prev) => ({ ...prev, ...newFilters }));
+  }
+
+  function applyFilters() {
+    const adjustedFilters = {
+      ...filters,
+      status:
+        currentPage === "approval"
+          ? filters.status.length ? filters.status : ["pendente", "atrasado"]
+          : ["concluido"],
+    };
+    onChangeFilters(adjustedFilters);
+    setIsOpen(false);
+  }
+
+  function resetFilters() {
+    const defaultFilters =
+      currentPage === "approval"
+        ? { orderBy: "requestDate", orderDirection: "desc", status: ["pendente", "atrasado"] }
+        : { orderBy: "requestDate", orderDirection: "desc", status: ["concluido"] };
+
+    setFilters(defaultFilters);
+    onChangeFilters(defaultFilters);
+    setIsOpen(false);
+>>>>>>> Stashed changes
   }
 
   return (
@@ -74,6 +118,10 @@ export function FilterMenu({ onChangeFilters, sectionStatus }: FilterMenuProps) 
                 <p>Prazo de análise</p>
               </label>
             </div>
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
             <div className="flex flex-col gap-2">
               <p className="text-primary-600 mb-2">Ordem</p>
               <label className="flex items-center gap-2 cursor-pointer">
