@@ -205,7 +205,7 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
             <TableHead>Status</TableHead>
             <TableHead>Ementa (%)</TableHead>
             <TableHead>CH (%)</TableHead>
-            <TableHead className="w-36! text-right!">Aproveitar</TableHead>
+            <TableHead className="!w-36 !text-right">Aproveitar</TableHead>
           </TableRow>
         </TableHeader>
 
@@ -221,7 +221,7 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
                   <TableCell>
                     <StatusTag status={subject.status}/>
                   </TableCell>
-                  <TableCell className="flex gap-4 align-center justify-end w-36!">
+                  <TableCell className="flex gap-4 items-center$ justify-end !w-36">
                     {
                       subject.status=="inconclusivo" 
                       ? <Button size="sm" label="Revisar" icon buttonIcon="docSearch" onClick={() => reviewAnalisys(subject.id)}></Button>
@@ -244,7 +244,7 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
             ))
           ) : (
             <TableRow>
-              <TableCell colSpan={6} className="text-center! py-8 text-primary-300">
+              <TableCell colSpan={6} className="!text-center py-8 text-primary-300">
                 <p>Nenhuma solicitação encontrada. Tente aplicar outros filtros!</p>
               </TableCell>
             </TableRow>

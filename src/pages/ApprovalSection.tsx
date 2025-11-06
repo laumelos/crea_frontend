@@ -4,7 +4,16 @@ import {useState, useEffect} from "react";
 import {ApprovalTable} from "@/components/tables/ApprovalTable";
 import PageHeader from "@/components/shared/layout/PageHeader";
 import {Toolbar} from "@/components/ui/Toolbar";
+import { useApprovalPage } from "@/context/ApprovalPageContext";
 export default function ApprovalSection() {
+
+  const [count, setCount] = useState(0);
+  const { setCurrentPage } = useApprovalPage();
+
+  useEffect(() => {
+    setCurrentPage("approval");
+  }, [setCurrentPage]);
+
 
     const [filters, setFilters] = useState({
       orderBy: "prazoAnalise",
@@ -26,10 +35,10 @@ export default function ApprovalSection() {
         <PageHeader  
         title="Conferência de Aproveitamento" 
         description="Aqui você pode verificar e confirmar os aproveitamentos de disciplinas solicitados." 
-        subtitle="5 aproveitamentos pendentes para análise"/>
-        <div className="flex flex-col gap-4">
-          <Toolbar onChangeFilters={setFilters} sectionStatus={"approval"}/>
-          <ApprovalTable filters={filters} />
+        subtitle={`${count} aproveitamentos pendentes para análise`}/>
+        <div className="w-full flex flex-col gap-4">
+          <Toolbar onChangeFilters={setFilters}/>
+          <ApprovalTable filters={filters} onCountChange={setCount} />
         </div>
       </div>
     );

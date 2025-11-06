@@ -58,7 +58,7 @@ export function SearchBar({ onChangeFilters }: SearchBarProps) {
          text-sm text-primary-300!   
         "
       >
-        <IoClose size={18} className="w-auto cursor-pointer bg-primary-200 color-primary-300 rounded-full p-[2px]" />
+        <IoClose size={18} className="w-auto cursor-pointer bg-primary-200 color-primary-300 rounded-full p-0.5" />
       </button>
     )}
   </div>

@@ -14,6 +14,10 @@ import {
 
 import { Button } from "../ui/Button"
 import { StatusTag } from "../ui/StatusTag"
+import { useApprovalPage } from "@/context/ApprovalPageContext";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import AnalisysSection from "@/pages/AnalisysSection";
 
 type Status = "pendente" | "atrasado" | "concluido"
 
@@ -24,6 +28,7 @@ interface ApprovalTableProps {
     status: string[];
     searchTerm: string;
   };
+  onCountChange?: (count: number) => void; 
 }
 
 interface Request {
@@ -39,7 +44,7 @@ const requests: Request[] = [
     nome: "Fulano",
     curso: "Medicina",
     dataSolicitacao: "15/09/2025",
-    prazoAnalise: "24/09/2025",
+    prazoAnalise: "24/12/2025",
     analise: false,
   },
   {
@@ -60,7 +65,7 @@ const requests: Request[] = [
     nome: "Pessoa",
     curso: "Medicina",
     dataSolicitacao: "15/09/2025",
-    prazoAnalise: "24/09/2025",
+    prazoAnalise: "24/12/2025",
     analise: false,
   },
   {
@@ -81,12 +86,19 @@ const requests: Request[] = [
     nome: "Teste",
     curso: "Medicina",
     dataSolicitacao: "28/10/2025",
-    prazoAnalise: "03/11/2025",
+    prazoAnalise: "03/12/2025",
     analise: true,
   },
 ]
 
-export function ApprovalTable({ filters }: ApprovalTableProps) {
+
+
+export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
+
+  
+  const { currentPage } = useApprovalPage();
+  const router = useRouter();
+
 
   function getStatus(req: Request): Status {
   const prazoDate = new Date(req.prazoAnalise.split("/").reverse().join("-"));
@@ -118,15 +130,23 @@ export function ApprovalTable({ filters }: ApprovalTableProps) {
   return filters.orderDirection === "desc" ? +dateB - +dateA : +dateA - +dateB;
 });
 
+useEffect(() => {
+  if (onCountChange) {
+    onCountChange(filteredRequests.length);
+  }
+}, [filteredRequests.length, onCountChange]);
+
+
+
   return (
-    <div className="rounded-md border border-gray-200 overflow-hidden">
+    <div className="w-full rounded-md border border-gray-200 overflow-hidden">
       <Table>
         <TableHeader className="bg-gray-50">
           <TableRow>
             <TableHead>Nome</TableHead>
             <TableHead>Curso</TableHead>
             <TableHead>Data da solicitação</TableHead>
-            <TableHead>Prazo de análise</TableHead>
+            <TableHead>{currentPage=="approval" ? "Prazo de análise" : "Data de aprovação"}</TableHead>
             <TableHead>Status</TableHead>
             <TableHead className="text-right pr-6">Ações</TableHead>
           </TableRow>
@@ -144,8 +164,16 @@ export function ApprovalTable({ filters }: ApprovalTableProps) {
                   <StatusTag status={getStatus(request)} />
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button label="Analisar" size="sm" icon buttonIcon="search" />
-                </TableCell>
+                  {
+                    currentPage == "approval" 
+                  ? <Button label="Analisar" size="sm" icon buttonIcon="search" 
+                    onClick={() => router.push(`/analiseDeDisciplina?nome=${encodeURIComponent(request.nome)}&curso=${encodeURIComponent(request.curso)}`)}/>
+                  : <Button label="Vizualisar" size="sm" icon buttonIcon="see" type="secondary"
+                    onClick={() => router.push(`/analiseDeDisciplina?nome=${encodeURIComponent(request.nome)}&curso=${encodeURIComponent(request.curso)}`
+)}/>
+
+                  }
+                  </TableCell>
               </TableRow>
             ))
           ) : (

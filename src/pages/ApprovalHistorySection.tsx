@@ -4,8 +4,17 @@ import {useState, useEffect} from "react";
 import {ApprovalTable} from "@/components/tables/ApprovalTable";
 import PageHeader from "@/components/shared/layout/PageHeader";
 import {Toolbar} from "@/components/ui/Toolbar";
+import { useApprovalPage } from "@/context/ApprovalPageContext";
+
 export default function ApprovalHistorySection() {
-  
+    const [count, setCount] = useState(0);
+    const { setCurrentPage } = useApprovalPage();
+
+    useEffect(() => {
+      setCurrentPage("history");
+    }, [setCurrentPage]);
+
+
     const [filters, setFilters] = useState({
       orderBy: "prazoAnalise",
       orderDirection: "asc",
@@ -27,10 +36,10 @@ export default function ApprovalHistorySection() {
         <PageHeader  
         title="Análises finalizadas" 
         description="Aqui você pode verificar os as analises de aproveitamentos já concluídas." 
-        subtitle="5 aproveitamentos finalizados"/>
-        <div className="flex flex-col gap-4">
-          <Toolbar onChangeFilters={setFilters} sectionStatus={"history"}/>
-          <ApprovalTable filters={filters} />
+                subtitle={`${count} aproveitamentos finalizados`} />
+        <div className="w-full flex flex-col gap-4">
+          <Toolbar onChangeFilters={setFilters} />
+          <ApprovalTable filters={filters} onCountChange={setCount} />
         </div>
       </div>
     );

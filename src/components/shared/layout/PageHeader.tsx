@@ -13,7 +13,7 @@ export default function PageHeader({ title, subtitle, description }: PageHeaderP
         <h2 className="text-sm sm:text-base">{description}</h2>
       )}
       {subtitle && (
-        <h4 className="text-primary-500! text-sm sm:text-base">
+        <h4 className="!text-primary-500 text-sm sm:text-base">
           {subtitle}
         </h4>
       )}
