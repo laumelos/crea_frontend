@@ -31,29 +31,29 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`flex flex-col bg-primary-50 border-r-2 border-primary-200 py-8 h-full place-content-between transition-all duration-300 ${
-        collapsed ? "w-24" : "w-80 pl-8"
+      className={`flex flex-col bg-primary-50 border-r-2 border-primary-200 py-4 sm:py-8 h-full place-content-between transition-all duration-300 ${
+        collapsed ? "w-16 sm:w-24" : "w-64 sm:w-80 pl-4 sm:pl-8"
       }`}
     >
-      <div className="flex flex-col w-full gap-16 items-center">
+      <div className="flex flex-col w-full gap-8 sm:gap-16 items-center">
         <span
           className={`flex h-10 w-full items-center justify-between ${
-            collapsed ? "px-4" : "pr-8"
+            collapsed ? "px-2 sm:px-4" : "pr-4 sm:pr-8"
           }`}
         >
           <Image
             src={collapsed ? logoUnieuroMin : logoUnieuro}
             alt="Logo Unieuro"
-            className={`transition-all duration-300 w-40 cursor-pointer h-10 ${
-              collapsed ? "w-full" : "w-40"
+            className={`transition-all duration-300 cursor-pointer h-8 sm:h-10 ${
+              collapsed ? "w-full" : "w-32 sm:w-40"
             }`}
             onClick={() => setCollapsed(false)}
           />
           {!collapsed && (
             <PiSidebarSimple
-              size={24}
+              size={20}
+              className="sm:w-6 sm:h-6 text-primary-300 cursor-pointer flex-shrink-0"
               onClick={() => setCollapsed(!collapsed)}
-              className="text-primary-300 cursor-pointer"
             />
           )}
         </span>
@@ -87,20 +87,20 @@ export default function Sidebar() {
       </div>
 
       {!collapsed && (
-        <div className="relative w-full pr-8" ref={menuRef}>
+        <div className="relative w-full pr-4 sm:pr-8" ref={menuRef}>
           <div
-            className="flex items-center gap-4 justify-between cursor-pointer"
+            className="flex items-center gap-2 sm:gap-4 justify-between cursor-pointer"
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            <div className="flex flex-col">
-              <h3 className="text-md font-medium">Nome Coordenador</h3>
-              <h4 className="text-xs text-gray-500">
+            <div className="flex flex-col min-w-0">
+              <h3 className="text-sm sm:text-md font-medium truncate">Nome Coordenador</h3>
+              <h4 className="text-xs text-gray-500 truncate">
                 nomecoordenador@gmail.com
               </h4>
             </div>
             <IoChevronDown
-              size={22}
-              className={`text-primary-300 transition-transform duration-200 ${
+              size={18}
+              className={`text-primary-300 transition-transform duration-200 flex-shrink-0 sm:w-5 sm:h-5 ${
                 menuOpen ? "rotate-180" : ""
               }`}
             />
