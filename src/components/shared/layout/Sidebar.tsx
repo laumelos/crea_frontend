@@ -74,7 +74,7 @@ export default function Sidebar() {
           <SidebarButton
             icon={<IoFileTrayFullOutline />}
             label="Aproveitamentos"
-            path="/approval"
+            path="/aproveitamentos"
             collapsed={collapsed}
           />
           <SidebarButton

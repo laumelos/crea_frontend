@@ -1,32 +1,70 @@
 "use client";
 
-import { useState } from "react"
+import { useState, useEffect } from "react";
 import { PiArrowCounterClockwise } from "react-icons/pi";
 import { IoFunnelOutline } from "react-icons/io5";
 import { Button } from "@/components/ui/Button";
 import { StatusTag } from "@/components/ui/StatusTag";
+import { useApprovalPage } from "@/context/ApprovalPageContext";
 
 interface FilterMenuProps {
   onChangeFilters: (filters: any) => void;
-  sectionStatus: "history" | "approval";
 }
-export function FilterMenu({ onChangeFilters, sectionStatus }: FilterMenuProps) {
-  const [isOpen, setIsOpen] = useState(false)
+
+export function FilterMenu({ onChangeFilters }: FilterMenuProps) {
+  const { currentPage } = useApprovalPage();
+  const [isOpen, setIsOpen] = useState(false);
   const [filters, setFilters] = useState({
     orderBy: "requestDate",
     orderDirection: "desc",
     status: [] as string[],
   });
 
+  useEffect(() => {
+    if (currentPage === "approval") {
+      setFilters({
+        orderBy: "requestDate",
+        orderDirection: "desc",
+        status: ["pendente", "atrasado"],
+      });
+    } else if (currentPage === "history") {
+      setFilters({
+        orderBy: "requestDate",
+        orderDirection: "desc",
+        status: ["concluido"],
+      });
+    }
+  }, [currentPage]);
+
   function handleFilterChange(newFilters: Partial<typeof filters>) {
-    const updated = { ...filters, ...newFilters };
-    setFilters(updated);
-    onChangeFilters(updated);
+    setFilters((prev) => ({ ...prev, ...newFilters }));
+  }
+
+  function applyFilters() {
+    const adjustedFilters = {
+      ...filters,
+      status:
+        currentPage === "approval"
+          ? filters.status.length ? filters.status : ["pendente", "atrasado"]
+          : ["concluido"],
+    };
+    onChangeFilters(adjustedFilters);
+    setIsOpen(false);
+  }
+
+  function resetFilters() {
+    const defaultFilters =
+      currentPage === "approval"
+        ? { orderBy: "requestDate", orderDirection: "desc", status: ["pendente", "atrasado"] }
+        : { orderBy: "requestDate", orderDirection: "desc", status: ["concluido"] };
+
+    setFilters(defaultFilters);
+    onChangeFilters(defaultFilters);
+    setIsOpen(false);
   }
 
   return (
     <div className="relative">
-  
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="
@@ -37,7 +75,7 @@ export function FilterMenu({ onChangeFilters, sectionStatus }: FilterMenuProps) 
           transition-all duration-150
         "
       >
-        <IoFunnelOutline size={18} className="text-primary-300"/>
+        <IoFunnelOutline size={18} className="text-primary-300" />
         Filtrar
       </button>
 
@@ -50,7 +88,9 @@ export function FilterMenu({ onChangeFilters, sectionStatus }: FilterMenuProps) 
           "
         >
           <h2 className="text-primary-600!">Filtros</h2>
+
           <div className="flex gap-8">
+            {/* Ordenação */}
             <div className="flex flex-col gap-2">
               <p className="text-primary-600 mb-2">Ordenar por</p>
               <label className="flex items-center gap-2 cursor-pointer">
@@ -74,6 +114,7 @@ export function FilterMenu({ onChangeFilters, sectionStatus }: FilterMenuProps) 
                 <p>Prazo de análise</p>
               </label>
             </div>
+
             <div className="flex flex-col gap-2">
               <p className="text-primary-600 mb-2">Ordem</p>
               <label className="flex items-center gap-2 cursor-pointer">
@@ -98,42 +139,42 @@ export function FilterMenu({ onChangeFilters, sectionStatus }: FilterMenuProps) 
               </label>
             </div>
           </div>
-          <div className={`w-full flex gap-8 items-end ${(sectionStatus=="approval") ? "justify-end" : "justify-between"}`} >
-            {sectionStatus=="approval" &&
-            <div className="flex flex-col gap-2">
-              <p className="text-primary-600 mb-2">Status</p>
-              {["pendente", "atrasado"].map((status) => (
-                <label key={status} className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={filters.status.includes(status)}
-                    onChange={(e) => {
-                      const updatedStatus = e.target.checked
-                        ? [...filters.status, status]
-                        : filters.status.filter((s) => s !== status);
-                      handleFilterChange({ status: updatedStatus });
-                    }}
-                  />
-                  <StatusTag status={status as any} />
-                </label>
-              ))}
-            </div>
-            }
+
+          {/* Status (só mostra na página de aprovação) */}
+          <div className={`w-full flex gap-8 items-end ${(currentPage == "approval") ? "justify-end" : "justify-between"}`}>
+            {currentPage == "approval" && (
+              <div className="flex flex-col gap-2">
+                <p className="text-primary-600 mb-2">Status</p>
+                {["pendente", "atrasado"].map((status) => (
+                  <label key={status} className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={filters.status.includes(status)}
+                      onChange={(e) => {
+                        const updatedStatus = e.target.checked
+                          ? [...filters.status, status]
+                          : filters.status.filter((s) => s !== status);
+                        handleFilterChange({ status: updatedStatus });
+                      }}
+                    />
+                    <StatusTag status={status as any} />
+                  </label>
+                ))}
+              </div>
+            )}
+
             <div className="w-full justify-end flex flex-row gap-2 h-10">
               <button
                 className="flex items-center justify-center rounded-sm w-10 bg-primary-200 text-primary-600"
-                onClick={() => {
-                  setFilters({ orderBy: "requestDate", orderDirection: "desc", status: [] });
-                  onChangeFilters({ orderBy: "requestDate", orderDirection: "desc", status: [] });
-                }}
+                onClick={resetFilters}
               >
                 <PiArrowCounterClockwise size={18} />
               </button>
-              <Button label="Filtrar" onClick={() => setIsOpen(false)} />
+              <Button label="Filtrar" onClick={applyFilters} />
             </div>
           </div>
         </div>
       )}
     </div>
-  )
+  );
 }

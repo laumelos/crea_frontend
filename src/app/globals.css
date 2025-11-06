@@ -79,11 +79,38 @@ table td, table th {
 
 tbody tr, thead tr {
     background-color: var(--color-primary-50);
-
 }
 
 tbody tr:hover {
   background-color: var(--color-primary-400);
+}
+
+#reviewAnalisysTable *{
+  background-color: var(--color-primary-100) !important;
+}
+
+#reviewAnalisysTable tbody,
+#reviewAnalisysTable tr:hover{
+  background-color: var(--color-primary-100) !important;
+}
+
+#reviewAnalisysTable table td, 
+#reviewAnalisysTable table th {
+    text-wrap: wrap;
+    width: auto;
+    align-items: flex-start;
+    text-align: start;
+    vertical-align: baseline;
+}
+
+#reviewAnalisysTable td{
+  padding-top: 1.5rem !important;
+}
+
+#reviewAnalisysTable thead *,
+#reviewAnalisysTable table tr td:first-of-type{
+  color: var(--color-primary-600) !important;
+  font-weight: 600 !important;
 }
 
 @theme inline {
