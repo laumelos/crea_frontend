@@ -9,8 +9,8 @@ export default function Privatelayout({
         <>
         <Sidebar />
         <div className="flex flex-col h-screen space-between flex-1 ">
-          <section className='flex flex-col flex-1 overflow-y-auto py-8 px-12 bg-primary-100'>
-            <main className="flex-1 p-6">{children}</main>
+          <section className='flex flex-col flex-1 overflow-y-auto px-4 sm:px-6 md:px-8 lg:px-12 bg-primary-100'>
+            <main className="flex-1 p-4 sm:p-6">{children}</main>
           </section>
             <Footer/>
         </div>

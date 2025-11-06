@@ -6,14 +6,14 @@ interface PageHeaderProps {
 
 export default function PageHeader({ title, subtitle, description }: PageHeaderProps) {
   return (
-    <header className="flex flex-col gap-1">
+    <header className="flex flex-col gap-1 sm:gap-2">
       
-      <h1>{title}</h1>
+      <h1 className="text-xl sm:text-2xl">{title}</h1>
       {description && (
-        <h2>{description}</h2>
+        <h2 className="text-sm sm:text-base">{description}</h2>
       )}
       {subtitle && (
-        <h4 className="text-primary-500!">
+        <h4 className="text-primary-500! text-sm sm:text-base">
           {subtitle}
         </h4>
       )}
