@@ -17,8 +17,7 @@ export default function LoginPage () {
 
     return(
         <div className="w-full h-screen flex ">
-            <div className="w-1/2 bg-primary-500  flex flex-col items-center justify-between relative overflow-clip">
-                
+            <div className="w-full md:w-1/2 bg-primary-500 flex flex-col items-center justify-between relative overflow-clip">
                 <div className="z-10 h-full w-full flex flex-col items-center justify-evenly">
                     <div className="text-center max-w-lg">
                         <h1 className="text-2xl text-[24px]! font-bold text-primary-50!">Análise Automatizada de <br/>Aproveitamento de Disciplinas</h1>
@@ -72,8 +71,7 @@ export default function LoginPage () {
                                     className="w-full!"
                                     
                                     onClick={() => {
-                                        alert("clicou")
-                                        router.push("/approval")
+                                        router.push("/")
                                     }}
                                 />
                             </div>
@@ -81,39 +79,35 @@ export default function LoginPage () {
                     </div>
                 </div>
                 <div className="w-full border-b border-gray-300"></div>
-                <div className="z-10 text-center w-full my-6">
-                    <div className="flex justify-between items-center justify-evenly w-full">
-                        <div className="flex space-x-4">
-                            <a href="#" className="text-white!"><PiTwitterLogo className="w-5 h-5" /></a>
-                            <a href="#" className="text-white!"><PiInstagramLogo className="w-5 h-5" /></a>
-                            <a href="#" className="text-white!"><PiLinkedinLogo className="w-5 h-5" /></a>
-                            <a href="#" className="text-white!"><PiWhatsappLogo className="w-5 h-5" /></a>
+                <div className="z-10 text-center w-full my-4 md:my-6 px-4">
+                    <div className="flex flex-col md:flex-row justify-center md:justify-between items-center gap-4 md:gap-2 w-full">
+                        <div className="flex space-x-4 order-2 md:order-1">
+                            <a href="#" className="text-white! hover:opacity-80 transition-opacity"><PiTwitterLogo className="w-5 h-5 md:w-6 md:h-6" /></a>
+                            <a href="#" className="text-white! hover:opacity-80 transition-opacity"><PiInstagramLogo className="w-5 h-5 md:w-6 md:h-6" /></a>
+                            <a href="#" className="text-white! hover:opacity-80 transition-opacity"><PiLinkedinLogo className="w-5 h-5 md:w-6 md:h-6" /></a>
+                            <a href="#" className="text-white! hover:opacity-80 transition-opacity"><PiWhatsappLogo className="w-5 h-5 md:w-6 md:h-6" /></a>
                         </div>
-                        <p className="text-xs text-white!">Copyright © 2025 OxygenIDiT.<br/>Todos os direitos reservados.</p>
-                        <Image
-                            src={logoOxygeni}
-                            width={115}
-                            height={30}
-                            alt=""
-                        />
+                        <p className="text-[10px] sm:text-xs text-white! order-3 md:order-2">Copyright © 2025 OxygenIDiT.<br className="hidden sm:block"/>Todos os direitos reservados.</p>
+                        <div className="order-1 md:order-3">
+                            <Image
+                                src={logoOxygeni}
+                                width={115}
+                                height={30}
+                                alt=""
+                                className="w-[90px] h-auto md:w-[115px]"
+                            />
+                        </div>
                     </div>
                 </div>
                 <Image
-                className="absolute w-full left-0 top-0"
+                className="absolute w-full h-screen left-0 top-0"
                     src={backgroundImage}
                     alt=""
                 />
            </div>
-            
-
-           <div className="w-1/2 h-screen flex relative">
-                <Image 
-                    src={estatua}
-                    alt="Logo"
-                    fill
-                    className="object-cover"
-                />     
-           </div>
+           <div className="hidden md:block lg:flex w-1/2 h-screen relative">
+                <Image src={estatua} alt="Logo" fill className="object-cover" />
+            </div>
         </div>
     )
 }
