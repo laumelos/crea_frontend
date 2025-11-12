@@ -30,7 +30,7 @@ export function SearchBar({ onChangeFilters }: SearchBarProps) {
   return (
     <div
       className="
-        w-64 flex items-center gap-2
+        w-40 md:w-64 flex items-center gap-2
         border border-primary-200 bg-white
         rounded-sm pr-2 py-1
         hover:border-primary-300 active:scale-95
@@ -47,7 +47,7 @@ export function SearchBar({ onChangeFilters }: SearchBarProps) {
         onChange={(e) => setTerm(e.target.value)}
         onKeyDown={handleKeyDown}
         className="
-            flex-1 outline-none bg-transparent
+            w-full flex-1 outline-none bg-transparent
             text-primary-600 placeholder-primary-300
         "
     />

@@ -18,7 +18,7 @@ export default function DashboardPage() {
           value={8}
           icon={<Clock className="h-5 w-5" />}
           iconVariant="warning"
-          href="/approval"
+          href="/aproveitamentos"
         />
 
         <InfoCard
@@ -34,7 +34,7 @@ export default function DashboardPage() {
           value={3}
           icon={<CircleAlert className="h-5 w-5" />}
           iconVariant="danger"
-          href="/approval"
+          href="/aproveitamentos"
         />
       </div>
     </div>

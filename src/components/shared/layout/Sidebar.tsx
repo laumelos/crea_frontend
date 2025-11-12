@@ -14,11 +14,10 @@ import {
 import { PiClockCounterClockwise, PiSidebarSimple, PiSignOut } from "react-icons/pi";
 
 export default function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Fechar o menu ao clicar fora
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -31,7 +30,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`flex flex-col bg-primary-50 border-r-2 border-primary-200 py-4 sm:py-8 h-full place-content-between transition-all duration-300 ${
+      className={`flex flex-col top-0 left-0 max-h-screen relative portrait:absolute bg-primary-50 border-r-2 border-primary-200 py-4 sm:py-8 h-full place-content-between transition-all duration-300 z-50 ${
         collapsed ? "w-16 sm:w-24" : "w-64 sm:w-80 pl-4 sm:pl-8"
       }`}
     >
@@ -52,7 +51,7 @@ export default function Sidebar() {
           {!collapsed && (
             <PiSidebarSimple
               size={20}
-              className="sm:w-6 sm:h-6 text-primary-300 cursor-pointer flex-shrink-0"
+              className="sm:w-6 sm:h-6 text-primary-300 cursor-pointer shrink-0"
               onClick={() => setCollapsed(!collapsed)}
             />
           )}
@@ -100,7 +99,7 @@ export default function Sidebar() {
             </div>
             <IoChevronDown
               size={18}
-              className={`text-primary-300 transition-transform duration-200 flex-shrink-0 sm:w-5 sm:h-5 ${
+              className={`text-primary-300 transition-transform duration-200 shrink-0 sm:w-5 sm:h-5 ${
                 menuOpen ? "rotate-180" : ""
               }`}
             />

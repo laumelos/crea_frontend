@@ -55,7 +55,7 @@ export default function InfoCard({
 
         {icon && (
           <span
-            className={`inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full ring-2 flex-shrink-0 ${iconRingClasses[iconVariant]}`}
+            className={`inline-flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full ring-2 shrink-0 ${iconRingClasses[iconVariant]}`}
             aria-hidden
           >
             {icon}

@@ -6,7 +6,7 @@ import { FilterMenu } from "./FilterButton"
 }
 export function Toolbar({ onChangeFilters }: ToolbarProps) {
   return (
-    <div className="flex justify-between items-center gap-4">
+    <div className="flex justify-between items-center gap-4 w-full z-10">
       <SearchBar onChangeFilters={onChangeFilters} />
       <FilterMenu onChangeFilters={onChangeFilters}/>
     </div>

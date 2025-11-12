@@ -32,14 +32,14 @@ export default function ApprovalHistorySection() {
     }, []);
 
     return (
-        <div className="space-y-12">
+        <div className="space-y-12 w-full pb-6">
         <PageHeader  
         title="Análises finalizadas" 
         description="Aqui você pode verificar os as analises de aproveitamentos já concluídas." 
                 subtitle={`${count} aproveitamentos finalizados`} />
         <div className="w-full flex flex-col gap-4">
           <Toolbar onChangeFilters={setFilters} />
-          <ApprovalTable filters={filters} onCountChange={setCount} />
+           <ApprovalTable filters={filters} onCountChange={setCount} />
         </div>
       </div>
     );

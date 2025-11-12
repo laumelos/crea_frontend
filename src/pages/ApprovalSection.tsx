@@ -31,7 +31,7 @@ export default function ApprovalSection() {
       });
     }, []);
     return (
-        <div className="space-y-12">
+        <div className="space-y-12 w-full pb-6">
         <PageHeader  
         title="Conferência de Aproveitamento" 
         description="Aqui você pode verificar e confirmar os aproveitamentos de disciplinas solicitados." 

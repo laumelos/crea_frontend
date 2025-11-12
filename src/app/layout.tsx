@@ -20,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-br">
       <body
         className={`${dmSans.variable} font-sans antialiased flex w-full h-screen bg-primary-200`}
         cz-shortcut-listen="true"

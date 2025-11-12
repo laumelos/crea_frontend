@@ -17,7 +17,6 @@ import { StatusTag } from "../ui/StatusTag"
 import { useApprovalPage } from "@/context/ApprovalPageContext";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import AnalisysSection from "@/pages/AnalisysSection";
 
 type Status = "pendente" | "atrasado" | "concluido"
 
@@ -139,7 +138,7 @@ useEffect(() => {
 
 
   return (
-    <div className="w-full rounded-md border border-gray-200 overflow-hidden">
+    <div className="w-auto rounded-md border border-gray-200 overflow-x-auto z-0 ">
       <Table>
         <TableHeader className="bg-gray-50">
           <TableRow>
@@ -167,11 +166,9 @@ useEffect(() => {
                   {
                     currentPage == "approval" 
                   ? <Button label="Analisar" size="sm" icon buttonIcon="search" 
-                    onClick={() => router.push(`/analiseDeDisciplina?nome=${encodeURIComponent(request.nome)}&curso=${encodeURIComponent(request.curso)}`)}/>
-                  : <Button label="Vizualisar" size="sm" icon buttonIcon="see" type="secondary"
-                    onClick={() => router.push(`/analiseDeDisciplina?nome=${encodeURIComponent(request.nome)}&curso=${encodeURIComponent(request.curso)}`
-)}/>
-
+                    onClick={() => router.push(`/analiseDeDisciplina?nome=${encodeURIComponent(request.nome)}&curso=${encodeURIComponent(request.curso)}&data=${encodeURIComponent(request.dataSolicitacao)}`)}/>
+                  : <Button label="Baixar relatório" size="sm" icon buttonIcon="download" type="secondary"
+                  onClick={() => (console.log("download"))}/>
                   }
                   </TableCell>
               </TableRow>

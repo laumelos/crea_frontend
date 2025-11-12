@@ -14,7 +14,7 @@ interface ChildrenProps {
 
 function Root({ children }: ChildrenProps) {
   return (
-    <div className="w-full px-4 sm:px-14.5 py-10 bg-[var(--color-primary-100)] border outline-dashed outline-[var(--color-primary-300)] rounded-lg flex flex-col items-center justify-center">
+    <div className="w-full px-4 sm:px-14.5 py-10 bg-primary-100  outline-dashed outline-primary-200 rounded-lg flex flex-col items-center justify-center">
       {children}
     </div>
   );
@@ -22,7 +22,7 @@ function Root({ children }: ChildrenProps) {
 
 function RootInstitutionalImage({ children }: ChildrenProps) {
   return (
-    <div className="w-[300px] h-[300px] px-14.5 py-10 bg-[var(--color-primary-200)] border outline-[var(--color-primary-500)] rounded-full flex flex-col items-center justify-center mb-7">
+    <div className="w-[300px] h-[300px] px-14.5 py-10 bg-primary-200 border outline-primary-500 rounded-full flex flex-col items-center justify-center mb-7">
       {children}
     </div>
   );
@@ -34,7 +34,7 @@ function Icon({ alt, ...rest }: IconProps) {
 
 function Title({ children }: ChildrenProps) {
   return (
-    <h3 className="text-lg text-center font-semibold text-[var(--color-primary-300)]">
+    <h3 className="text-lg text-center font-semibold text-primary-300">
       {children}
     </h3>
   );
@@ -42,7 +42,7 @@ function Title({ children }: ChildrenProps) {
 
 function Subtitle({ children }: ChildrenProps) {
   return (
-    <span className="text-xs text-[var(--color-primary-300)] mb-5 text-center">{children}</span>
+    <span className="text-xs text-primary-300 mb-5 text-center">{children}</span>
   );
 }
 
@@ -80,7 +80,7 @@ function Group({ children }: ChildrenProps) {
 
 function Item({ children }: { children: ReactNode }) {
   return (
-    <div className="flex bg-[var(--color-primary-200)] px-4 py-2.5 rounded-lg w-full gap-4">
+    <div className="flex bg-primary-200 px-4 py-2.5 rounded-lg w-full gap-4">
       {children}
     </div>
   );
@@ -106,20 +106,20 @@ function Info({ children }: ChildrenProps) {
 
 function Name({ children }: ChildrenProps) {
   return (
-    <h3 className="text-[var(--color-primary-600)] text-sm truncate max-w-[200px]">{children}</h3>
+    <h3 className="text-primary-600 text-sm truncate max-w-[200px]">{children}</h3>
   );
 }
 
 function Size({ children }: ChildrenProps) {
   return (
-    <span className="text-[var(--color-primary-300)] text-sm whitespace-nowrap">{children}</span>
+    <span className="text-primary-300 text-sm whitespace-nowrap">{children}</span>
   );
 }
 
 function Trash({ onClick }: { onClick?: () => void }) {
   return (
     <Trash2
-      className="w-4 h-4.5 hover:text-[var(--color-secondary-red)] hover:cursor-pointer"
+      className="w-4 h-4.5 hover:text-secondary-red hover:cursor-pointer"
       onClick={onClick}
     />
   );
@@ -136,7 +136,7 @@ function Progress({ value, max = 100, ...rest }: ProgressProps) {
     <ProgressUpload
       value={value}
       max={max}
-      className="bg-[var(--color-primary-300)]/40 max-w-[90%] h-1"
+      className="bg-primary-300/40 max-w-[90%] h-1"
       {...rest}
     />
   );
@@ -152,7 +152,7 @@ function SuccessContainer({ children }: ChildrenProps) {
 
 function Completed({ children }: ChildrenProps) {
   return (
-    <span className="text-sm text-[var(--color-primary-500)] font-medium">
+    <span className="text-sm text-primary-500 font-medium">
       {children}
     </span>
   );
