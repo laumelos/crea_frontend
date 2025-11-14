@@ -52,7 +52,10 @@ export default function ResultModal({
     const isError = type === "error";
 
   return (
-    <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+    <Dialog 
+    open={isModalOpen} 
+    onOpenChange={(open) => {setIsModalOpen(open); if (!open) {router.push("/aproveitamentos");}
+    }}>
       <DialogContent className="w-5/6 max-w-5/6 md:w-auto md:max-w-2/4  [&>button>*]:w-8! [&>button>*]:h-8!">
         <DialogHeader className="flex flex-col items-center text-center space-y-4">
           {/* Círculo azul com checkmark */}
@@ -115,7 +118,7 @@ export default function ResultModal({
           <button
             onClick={() => {
               setIsModalOpen(false);
-              router.push("/aproveitamentos");
+              router.push(`/aproveitamentos`);
             }}
             className="flex items-center justify-center gap-2 px-5 py-2.5 text-base font-medium rounded-sm bg-primary-200 text-primary-300! hover:opacity-90 hover:text-color-primary-50! transition-all duration-150 cursor-pointer w-full"
           >

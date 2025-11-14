@@ -5,14 +5,22 @@ import {ApprovalTable} from "@/components/tables/ApprovalTable";
 import PageHeader from "@/components/shared/layout/PageHeader";
 import {Toolbar} from "@/components/ui/Toolbar";
 import { useApprovalPage } from "@/context/ApprovalPageContext";
+import { useRouter } from "next/navigation";
 
 export default function ApprovalHistorySection() {
     const [count, setCount] = useState(0);
     const { setCurrentPage } = useApprovalPage();
+    const { setCurrentRequestId } = useApprovalPage();
+    const router = useRouter();
 
     useEffect(() => {
       setCurrentPage("history");
     }, [setCurrentPage]);
+
+    function handleSelectRequest(id: number) {
+    setCurrentRequestId(id);
+    router.push("/analiseDeDisciplina");
+  }
 
 
     const [filters, setFilters] = useState({
@@ -39,7 +47,7 @@ export default function ApprovalHistorySection() {
                 subtitle={`${count} aproveitamentos finalizados`} />
         <div className="w-full flex flex-col gap-4">
           <Toolbar onChangeFilters={setFilters} />
-           <ApprovalTable filters={filters} onCountChange={setCount} />
+           <ApprovalTable filters={filters} onCountChange={setCount} onSelectRequest={handleSelectRequest} />
         </div>
       </div>
     );
