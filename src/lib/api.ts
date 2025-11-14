@@ -1,4 +1,4 @@
-const DEFAULT_API_BASE_URL = "http://10.220.2.143:8080/aprovia/api"
+const DEFAULT_API_BASE_URL = "http://10.220.12.62:8080/aprovia/api"
 
 export function getApiBaseUrl(): string {
   const envUrl = process.env.NEXT_PUBLIC_API_BASE_URL;

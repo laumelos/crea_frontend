@@ -10,7 +10,6 @@ import {
 } from "../ui/Dialog";
 import { FileText, FilePlus, Check, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { P, p } from "node_modules/framer-motion/dist/types.d-BJcRxCew";
 import { PiXBold } from "react-icons/pi";
 import { Button } from "../ui/Button";
 

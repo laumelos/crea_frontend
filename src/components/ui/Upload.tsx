@@ -70,7 +70,7 @@ type InputProps = ComponentProps<typeof InputUpload>;
 
 function Input({ ...rest }: InputProps) {
   return (
-    <InputUpload type="file" className="hidden" accept="image/*" {...rest} />
+    <InputUpload type="file" className="hidden" accept="image/*,.pdf,application/pdf" {...rest} />
   );
 }
 

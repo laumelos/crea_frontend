@@ -24,6 +24,8 @@ export default function NovoAproveitamentoSection() {
   const [cursoSelecionado, setCursoSelecionado] = useState("");
   const [gradeSelecionada, setGradeSelecionada] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
 
   const handleFileUpload = (
     file: File,
@@ -76,14 +78,47 @@ export default function NovoAproveitamentoSection() {
 
   const isEnabled = Boolean(
     historicoFile?.completed &&
-    ementaFile?.completed &&
-    cursoSelecionado &&
-    gradeSelecionada
+    ementaFile?.completed 
+    // cursoSelecionado &&
+    // gradeSelecionada
   );
 
-  const handleIniciarAnalise = () => {
-    if (isEnabled) {
+  
+  async function uploadArquivos(historico: File, ementa: File) {
+    const fd = new FormData();
+    fd.append("historico_pdf", historico, historico.name);
+    fd.append("ementa_pdf", ementa, ementa.name);
+  
+    const url = "http://10.220.12.62:8080/aprovia/api/ementas/upload";
+    const resp = await fetch(url, { method: "POST", body: fd });
+  
+    if (!resp.ok) {
+      const text = await resp.text();
+      throw new Error(text || `Falha no upload (${resp.status})`);
+    }
+  
+    try { return await resp.json(); } catch { return await resp.text(); }
+  }
+
+  const handleIniciarAnalise = async () => {
+    if (!isEnabled || !historicoFile?.file || !ementaFile?.file) return;
+  
+    try {
+      setUploadError(null);
+      setIsUploading(true);
+  
+      const validTypes = ["application/pdf", "image/png"];
+      for (const f of [historicoFile.file, ementaFile.file]) {
+        if (!validTypes.includes(f.type)) throw new Error("Apenas PDF ou PNG");
+      }
+  
+      const result = await uploadArquivos(historicoFile.file, ementaFile.file);
       setIsModalOpen(true);
+    } catch (err: any) {
+      console.error(err);
+      setUploadError(err?.message ?? "Erro ao enviar os arquivos");
+    } finally {
+      setIsUploading(false);
     }
   };
 
@@ -112,15 +147,12 @@ export default function NovoAproveitamentoSection() {
             <Upload.Root>
               {historicoFile ? (
                 <div className="w-full rounded-lg p-4">
-                  {/* Ícone PDF */}
                   <div className="flex flex-col items-center mb-4 py-4 bg-primary-200 rounded">
                     <div className="w-16 h-16rounded flex items-center justify-center mb-2">
                       <FileText className="w-8 h-8 text-primary-600" />
                     </div>
                     <span className="text-xs text-primary-600 font-medium">PDF</span>
                   </div>
-                  
-                  {/* Nome e status */}
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2 flex-1 min-w-0">
                       <Check className="w-4 h-4 text-primary-500 shrink-0" />
@@ -132,7 +164,6 @@ export default function NovoAproveitamentoSection() {
                     />
                   </div>
                   
-                  {/* Nome do arquivo e tamanho */}
                   <div className="text-sm text-primary-600 truncate">
                     {historicoFile.file.name} {formatFileSize(historicoFile.file.size)}
                   </div>
@@ -241,7 +272,7 @@ export default function NovoAproveitamentoSection() {
         </div>
 
         {/* Selects */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8">
+        {/* <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8">
           <div>
             <label className="block text-sm font-medium text-primary-600 mb-2">
               Selecione o curso em que o aluno deseja ingressar
@@ -271,7 +302,7 @@ export default function NovoAproveitamentoSection() {
               </SelectContent>
             </Select>
           </div>
-        </div>
+        </div> */}
 
         {/* Botão Iniciar Análise */}
         <div className="flex justify-center md:justify-end ">
