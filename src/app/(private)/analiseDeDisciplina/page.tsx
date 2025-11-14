@@ -1,6 +1,6 @@
 import AnalisysSection from "@/pages/AnalisysSection";
 
-export default function ApprovalPage() {
+export default function AnalisysPage() {
     return (
         <AnalisysSection />
     );

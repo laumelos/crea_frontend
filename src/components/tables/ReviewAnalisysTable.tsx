@@ -13,8 +13,8 @@ import { PiXBold } from "react-icons/pi";
 import { StatusTag } from "../ui/StatusTag";
 
 interface Request {
-  id: string;
-  disciplinaCeuma: string;
+  id: number;
+  disciplinaEuro: string;
   disciplinaOrigem: string;
   taxaEmenta: string;
   taxaCh: string;
@@ -23,15 +23,13 @@ interface Request {
   ementaCeuma: string;
   chOrigem: string;
   chCeuma: string;
-  bibliografiaOrigem: string;
-  bibliografiaCeuma: string;
   notaMedia: string;
   frequencia: string;
 }
 
 interface ReviewDetailsProps {
   subject: Request;
-  onClose: (id: string) => void;
+  onClose: (id: number) => void;
 }
 
 export function ReviewDetails({ subject, onClose }: ReviewDetailsProps) {
@@ -90,11 +88,6 @@ export function ReviewDetails({ subject, onClose }: ReviewDetailsProps) {
                   <TableCell className="w-min!">Carga horária</TableCell>
                   <TableCell>{subject.chCeuma}</TableCell>
                   <TableCell>{subject.chOrigem}</TableCell>
-                </TableRow>
-                <TableRow>
-                  <TableCell className="w-min!">Bibliografia</TableCell>
-                  <TableCell>{subject.bibliografiaCeuma}</TableCell>
-                  <TableCell>{subject.bibliografiaOrigem}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell className="w-min!">Média</TableCell>

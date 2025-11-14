@@ -17,7 +17,9 @@ import { StatusTag } from "../ui/StatusTag"
 import { useApprovalPage } from "@/context/ApprovalPageContext";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import AnalisysSection from "@/pages/AnalisysSection";
+import { useApproval } from "@/context/ApprovalContext";
+import loadingGif from "@/assets/loading.gif"
+import Image from 'next/image';
 
 type Status = "pendente" | "atrasado" | "concluido"
 
@@ -29,6 +31,7 @@ interface ApprovalTableProps {
     searchTerm: string;
   };
   onCountChange?: (count: number) => void; 
+  onSelectRequest: (id: number) => void;
 }
 
 interface Request {
@@ -39,66 +42,27 @@ interface Request {
   analise?: boolean
 }
 
-const requests: Request[] = [
-  {
-    nome: "Fulano",
-    curso: "Medicina",
-    dataSolicitacao: "15/09/2025",
-    prazoAnalise: "24/12/2025",
-    analise: false,
-  },
-  {
-    nome: "Laura Silva",
-    curso: "Medicina",
-    dataSolicitacao: "16/09/2025",
-    prazoAnalise: "25/09/2025",
-    analise: false,
-  },
-  {
-    nome: "Laura Melo",
-    curso: "Medicina",
-    dataSolicitacao: "18/10/2025",
-    prazoAnalise: "27/10/2025",
-    analise: true,
-  },
-  {
-    nome: "Pessoa",
-    curso: "Medicina",
-    dataSolicitacao: "15/09/2025",
-    prazoAnalise: "24/12/2025",
-    analise: false,
-  },
-  {
-    nome: "Teste",
-    curso: "Medicina",
-    dataSolicitacao: "28/10/2025",
-    prazoAnalise: "03/11/2025",
-    analise: false,
-  },
-  {
-    nome: "Aluno",
-    curso: "Medicina",
-    dataSolicitacao: "20/10/2025",
-    prazoAnalise: "30/10/2025",
-    analise: true,
-  },
-  {
-    nome: "Teste",
-    curso: "Medicina",
-    dataSolicitacao: "28/10/2025",
-    prazoAnalise: "03/12/2025",
-    analise: true,
-  },
-]
-
 
 
 export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
-
-  
   const { currentPage } = useApprovalPage();
   const router = useRouter();
+  const { data, loading, error } = useApproval();
+  const { setCurrentRequestId } = useApprovalPage();
 
+function handleSelectRequest(id: number) {
+  setCurrentRequestId(id);
+  router.push(`/analiseDeDisciplina?id=${id}`); // ou o caminho certo da tela de análise
+}
+
+  const requests = data.map((item) => ({
+     id: item.id,
+    nome: item.nomeAluno,
+    curso: item.cursoDestino,
+    dataSolicitacao: new Date(item.dataSolicitacao).toLocaleDateString("pt-BR"),
+    prazoAnalise: new Date(item.dataAnalise).toLocaleDateString("pt-BR"),
+    analise: item.status !== "PENDENTE", 
+  }));
 
   function getStatus(req: Request): Status {
   const prazoDate = new Date(req.prazoAnalise.split("/").reverse().join("-"));
@@ -108,7 +72,6 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
   if (prazoDate < today) return "atrasado";
   return "pendente";
 }
-
 
   let filteredRequests = [...requests];
 
@@ -124,22 +87,31 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
 }
 
   filteredRequests.sort((a, b) => {
-  const field = filters.orderBy === "requestDate" ? "dataSolicitacao" : "prazoAnalise";
-  const dateA = new Date(a[field].split("/").reverse().join("-"));
-  const dateB = new Date(b[field].split("/").reverse().join("-"));
-  return filters.orderDirection === "desc" ? +dateB - +dateA : +dateA - +dateB;
-});
+    const field = filters.orderBy === "requestDate" ? "dataSolicitacao" : "prazoAnalise";
+    const dateA = new Date(a[field].split("/").reverse().join("-"));
+    const dateB = new Date(b[field].split("/").reverse().join("-"));
+    return filters.orderDirection === "desc" ? +dateB - +dateA : +dateA - +dateB;
+  });
 
-useEffect(() => {
-  if (onCountChange) {
-    onCountChange(filteredRequests.length);
+  useEffect(() => {
+    if (onCountChange) {
+      onCountChange(filteredRequests.length);
+    }
+  }, [filteredRequests.length, onCountChange]);
+
+  if (loading) {
+    return (
+        <Image 
+            src={loadingGif} // Passa o objeto completo 'StaticImageData'
+            alt="Carregando" 
+            unoptimized
+            width={50} 
+            height={50}
+        />
+    );
   }
-}, [filteredRequests.length, onCountChange]);
-
-
-
   return (
-    <div className="w-full rounded-md border border-gray-200 overflow-hidden">
+    <div className="w-auto rounded-md border border-gray-200 overflow-x-auto z-0 ">
       <Table>
         <TableHeader className="bg-gray-50">
           <TableRow>
@@ -167,11 +139,11 @@ useEffect(() => {
                   {
                     currentPage == "approval" 
                   ? <Button label="Analisar" size="sm" icon buttonIcon="search" 
-                    onClick={() => router.push(`/analiseDeDisciplina?nome=${encodeURIComponent(request.nome)}&curso=${encodeURIComponent(request.curso)}`)}/>
-                  : <Button label="Vizualisar" size="sm" icon buttonIcon="see" type="secondary"
-                    onClick={() => router.push(`/analiseDeDisciplina?nome=${encodeURIComponent(request.nome)}&curso=${encodeURIComponent(request.curso)}`
-)}/>
-
+                    onClick={() => handleSelectRequest(request.id)}/>
+/*                                         onClick={() => router.push(`/analiseDeDisciplina?id=${request.id}`)}></Button>
+ */
+                  : <Button label="Baixar relatório" size="sm" icon buttonIcon="download" type="secondary"
+                  onClick={() => (console.log("download"))}/>
                   }
                   </TableCell>
               </TableRow>

@@ -1,4 +1,4 @@
-import ApprovalSection from "@/pages/AnalisysSection";
+import ApprovalSection from "@/pages/ApprovalSection";
 
 export default function ApprovalPage() {
     return (

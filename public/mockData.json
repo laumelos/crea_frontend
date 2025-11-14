@@ -1,0 +1,211 @@
+[
+  {
+    "id": 1,
+    "nomeAluno": "Laura Melo",
+    "cursoDestino": "Análise e Desenvolvimento de Sistemas",
+    "dataSolicitacao": "2025-11-10",
+    "dataAnalise": "2025-11-19",
+    "status": "PENDENTE",
+    "analises": [
+      {
+        "id": 101,
+        "disciplinaOrigem": "Lógica de Programação I",
+        "disciplinaEuro": "Algoritmos e Lógica de Programação",
+        "ementaOrigem": "Introdução à lógica, variáveis, operadores, estruturas condicionais e loops.",
+        "ementaEuro": "Conceitos de algoritmos e fundamentos de programação estruturada.",
+        "chOrigem": "60h",
+        "chEuro": "80h",
+        "percentualCompativel": "85%",
+        "status": "APROVEITÁVEL",
+        "nota": "9.0",
+        "frequencia": "96%"
+      },
+      {
+        "id": 102,
+        "disciplinaOrigem": "Banco de Dados I",
+        "disciplinaEuro": "Modelagem de Dados",
+        "ementaOrigem": "Banco relacional, SQL básico e criação de tabelas.",
+        "ementaEuro": "Modelagem conceitual, lógica e física de bancos de dados.",
+        "chOrigem": "60h",
+        "chEuro": "80h",
+        "percentualCompativel": "75%",
+        "status": "INCONCLUSIVO",
+        "nota": "8.2",
+        "frequencia": "91%"
+      },
+      {
+        "id": 103,
+        "disciplinaOrigem": "Matemática para Computação",
+        "disciplinaEuro": "Matemática Aplicada",
+        "ementaOrigem": "Funções, lógica matemática e conjuntos.",
+        "ementaEuro": "Funções, matrizes, lógica e álgebra aplicada.",
+        "chOrigem": "40h",
+        "chEuro": "60h",
+        "percentualCompativel": "65%",
+        "status": "NAO APROVEITÁVEL",
+        "nota": "7.5",
+        "frequencia": "85%"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "nomeAluno": "Ana Julia",
+    "cursoDestino": "Direito",
+    "dataSolicitacao": "2025-11-09",
+    "dataAnalise": "2025-11-12",
+    "status": "PENDENTE",
+    "analises": [
+      {
+        "id": 201,
+        "disciplinaOrigem": "Introdução ao Direito",
+        "disciplinaEuro": "Fundamentos do Direito",
+        "ementaOrigem": "Conceitos básicos de normas e ordenamento jurídico.",
+        "ementaEuro": "Base filosófica e teórica do Direito e suas aplicações.",
+        "chOrigem": "80h",
+        "chEuro": "80h",
+        "percentualCompativel": "92%",
+        "status": "APROVEITÁVEL",
+        "nota": "9.4",
+        "frequencia": "98%"
+      },
+      {
+        "id": 202,
+        "disciplinaOrigem": "Sociologia Geral",
+        "disciplinaEuro": "Sociedade e Cultura",
+        "ementaOrigem": "Estudos da sociedade, grupos sociais e comportamento.",
+        "ementaEuro": "Fundamentos sociais com enfoque cultural e organizacional.",
+        "chOrigem": "60h",
+        "chEuro": "60h",
+        "percentualCompativel": "78%",
+        "status": "INCONCLUSIVO",
+        "nota": "8.1",
+        "frequencia": "87%"
+      },
+      {
+        "id": 203,
+        "disciplinaOrigem": "História Geral",
+        "disciplinaEuro": "História do Pensamento Jurídico",
+        "ementaOrigem": "Principais períodos históricos mundiais.",
+        "ementaEuro": "Evolução histórica das estruturas jurídicas.",
+        "chOrigem": "40h",
+        "chEuro": "60h",
+        "percentualCompativel": "55%",
+        "status": "NAO APROVEITÁVEL",
+        "nota": "7.0",
+        "frequencia": "82%"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "nomeAluno": "João Silva",
+    "cursoDestino": "Engenharia de Software",
+    "dataSolicitacao": "2025-11-09",
+    "dataAnalise": "2025-11-12",
+    "status": "CONCLUÍDO",
+    "analises": [
+      {
+        "id": 301,
+        "disciplinaOrigem": "Engenharia de Requisitos",
+        "disciplinaEuro": "Análise de Sistemas",
+        "ementaOrigem": "Técnicas de elicitação, requisitos funcionais e não funcionais.",
+        "ementaEuro": "Modelagem de sistemas e análise estruturada.",
+        "chOrigem": "60h",
+        "chEuro": "60h",
+        "percentualCompativel": "95%",
+        "status": "APROVEITÁVEL",
+        "nota": "9.5",
+        "frequencia": "100%"
+      },
+      {
+        "id": 302,
+        "disciplinaOrigem": "Arquitetura de Computadores",
+        "disciplinaEuro": "Sistemas Computacionais",
+        "ementaOrigem": "Hardware, memória, processadores e instruções.",
+        "ementaEuro": "Arquitetura e organização de computadores.",
+        "chOrigem": "80h",
+        "chEuro": "80h",
+        "percentualCompativel": "88%",
+        "status": "APROVEITÁVEL",
+        "nota": "8.9",
+        "frequencia": "94%"
+      },
+      {
+        "id": 303,
+        "disciplinaOrigem": "Redes I",
+        "disciplinaEuro": "Fundamentos de Redes",
+        "ementaOrigem": "Modelo OSI, TCP/IP e camadas de rede.",
+        "ementaEuro": "Protocolos, roteamento e infraestrutura.",
+        "chOrigem": "60h",
+        "chEuro": "80h",
+        "percentualCompativel": "72%",
+        "status": "INCONCLUSIVO",
+        "nota": "7.9",
+        "frequencia": "88%"
+      },
+      {
+        "id": 304,
+        "disciplinaOrigem": "Matemática Discreta",
+        "disciplinaEuro": "Matemática para Computação",
+        "ementaOrigem": "Conjuntos, grafos, lógica.",
+        "ementaEuro": "Estruturas matemáticas para computação.",
+        "chOrigem": "40h",
+        "chEuro": "60h",
+        "percentualCompativel": "60%",
+        "status": "NAO APROVEITÁVEL",
+        "nota": "6.8",
+        "frequencia": "80%"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "nomeAluno": "Rafael Abreu",
+    "cursoDestino": "Administração",
+    "dataSolicitacao": "2025-11-14",
+    "dataAnalise": "2025-11-20",
+    "status": "PENDENTE",
+    "analises": [
+      {
+        "id": 401,
+        "disciplinaOrigem": "Administração Geral I",
+        "disciplinaEuro": "Fundamentos de Administração",
+        "ementaOrigem": "Introdução à teoria administrativa e funções de gestão.",
+        "ementaEuro": "Administração, planejamento e organização empresarial.",
+        "chOrigem": "80h",
+        "chEuro": "80h",
+        "percentualCompativel": "93%",
+        "status": "APROVEITÁVEL",
+        "nota": "9.3",
+        "frequencia": "99%"
+      },
+      {
+        "id": 402,
+        "disciplinaOrigem": "Comportamento Organizacional",
+        "disciplinaEuro": "Psicologia Organizacional",
+        "ementaOrigem": "Grupos, liderança e comportamento humano nas empresas.",
+        "ementaEuro": "Psicologia aplicada às organizações.",
+        "chOrigem": "60h",
+        "chEuro": "60h",
+        "percentualCompativel": "82%",
+        "status": "APROVEITÁVEL",
+        "nota": "8.7",
+        "frequencia": "90%"
+      },
+      {
+        "id": 403,
+        "disciplinaOrigem": "Marketing I",
+        "disciplinaEuro": "Fundamentos de Marketing",
+        "ementaOrigem": "Composto mercadológico e comportamento do consumidor.",
+        "ementaEuro": "Marketing estratégico e análise de mercado.",
+        "chOrigem": "60h",
+        "chEuro": "80h",
+        "percentualCompativel": "68%",
+        "status": "INCONCLUSIVO",
+        "nota": "7.8",
+        "frequencia": "84%"
+      }
+    ]
+  }
+]

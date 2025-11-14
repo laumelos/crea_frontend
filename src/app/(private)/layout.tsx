@@ -8,12 +8,13 @@ export default function Privatelayout({
     return (
         <>
         <Sidebar />
-        <div className="flex flex-col h-screen space-between flex-1 ">
-          <section className='flex flex-col flex-1 overflow-y-auto px-4 sm:px-6 md:px-8 lg:px-12 bg-primary-100'>
-            <main className="flex-1 p-4 sm:p-6">{children}</main>
-          </section>
-            <Footer/>
+        <div className="flex flex-col ml-16 md:ml-24 landscape:ml-0 h-screen max-h-screen w-full overflow-hidden">
+        <section className="flex flex-col flex-1 min-h-0 overflow-y-auto p-6 px-6 md:px-8 lg:px-12 bg-primary-100 w-full">
+            <main className="flex-1 min-h-0">{children}</main>
+        </section>
+        <Footer />
         </div>
+
         </>
         
     )

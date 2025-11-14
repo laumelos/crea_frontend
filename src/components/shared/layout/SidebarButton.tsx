@@ -24,7 +24,7 @@ export default function SidebarButton({ icon, label, path, collapsed }: SidebarB
           : "text-gray-700 hover:bg-gray-100"
       } ${collapsed ? "justify-center" : ""}`}
     >
-      {icon && <span className="text-lg sm:text-xl text-primary-300 flex-shrink-0">{icon}</span>}
+      {icon && <span className="text-lg sm:text-xl text-primary-300 shrink-0">{icon}</span>}
       {!collapsed && <span className="text-sm sm:text-base truncate">{label}</span>}
     </button>
   );

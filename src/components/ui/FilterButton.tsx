@@ -89,7 +89,7 @@ export function FilterMenu({ onChangeFilters }: FilterMenuProps) {
         >
           <h2 className="text-primary-600!">Filtros</h2>
 
-          <div className="flex gap-8">
+          <div className="flex gap-8 flex-col md:flex-row">
             {/* Ordenação */}
             <div className="flex flex-col gap-2">
               <p className="text-primary-600 mb-2">Ordenar por</p>
@@ -141,7 +141,7 @@ export function FilterMenu({ onChangeFilters }: FilterMenuProps) {
           </div>
 
           {/* Status (só mostra na página de aprovação) */}
-          <div className={`w-full flex gap-8 items-end ${(currentPage == "approval") ? "justify-end" : "justify-between"}`}>
+          <div className={`w-full flex flex-col md:flex-row gap-8 items-end ${(currentPage == "approval") ? "justify-end" : "justify-between"}`}>
             {currentPage == "approval" && (
               <div className="flex flex-col gap-2">
                 <p className="text-primary-600 mb-2">Status</p>

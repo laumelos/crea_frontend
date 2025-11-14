@@ -42,7 +42,7 @@ export default function DashboardPage({ CONCLUIDO, EM_ATRASO, PENDENTE, error }:
           value={EM_ATRASO}
           icon={<CircleAlert className="h-5 w-5" />}
           iconVariant="danger"
-          href="/approval"
+          href="/aproveitamentos"
         />
       </div>
 

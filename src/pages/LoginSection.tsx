@@ -100,7 +100,7 @@ export default function LoginPage () {
                     </div>
                 </div>
                 <Image
-                className="absolute w-full h-screen left-0 top-0"
+                className="absolute w-full h-screen left-0 top-0 "
                     src={backgroundImage}
                     alt=""
                 />
