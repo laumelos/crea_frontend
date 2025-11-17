@@ -1,13 +1,20 @@
-// ---------------- STATUS ----------------
+// ---------------------------------------------
+// TIPOS CENTRAIS DO SISTEMA
+// ---------------------------------------------
 
-export type StatusSolicitacao = "pendente" | "atrasado" | "concluido";
+export type StatusSolicitacao =
+  | "pendente"
+  | "concluido"
+  | "atrasado";
 
 export type StatusAnalise =
   | "aproveitavel"
   | "inconclusivo"
   | "naoAproveitavel";
 
-// ---------------- MODELOS ----------------
+// ---------------------------------------------
+// INTERFACES
+// ---------------------------------------------
 
 export interface Analise {
   id: number;
@@ -17,9 +24,9 @@ export interface Analise {
   ementaEuro: string;
   chOrigem: string;
   chEuro: string;
-  percentualCompativelEmenta: number;
-  percentualCompativelCh: number;
-  status: string;
+  percentualCompativelEmenta: string | number;
+  percentualCompativelCh: string | number;
+  status: StatusAnalise; 
   justificativa: string;
   nota: string;
   frequencia: string;
@@ -31,28 +38,16 @@ export interface Solicitacao {
   cursoDestino: string;
   dataSolicitacao: string;
   dataAnalise: string;
-  status: string; // vem como PENDENTE / CONCLUIDO / ATRASADO da API
+  status: StatusSolicitacao; 
   analises: Analise[];
 }
 
-// ---------------- MAPPERS ----------------
+// ---------------------------------------------
+// HELPERS (ex: converter formato da API)
+// ---------------------------------------------
 
-export function mapStatusSolicitacao(apiStatus: string): StatusSolicitacao {
-  switch (apiStatus.toUpperCase()) {
-    case "PENDENTE":
-      return "pendente";
-    case "CONCLUIDO":
-    case "CONCLUÍDO":
-      return "concluido";
-    case "ATRASADO":
-      return "atrasado";
-    default:
-      return "pendente";
-  }
-}
-
-export function mapStatusAnalise(apiStatus: string): StatusAnalise {
-  switch (apiStatus.toUpperCase()) {
+export function mapStatusAnalise(status: string): StatusAnalise {
+  switch (status.toUpperCase()) {
     case "APROVEITÁVEL":
     case "APROVEITAVEL":
       return "aproveitavel";
@@ -67,5 +62,20 @@ export function mapStatusAnalise(apiStatus: string): StatusAnalise {
 
     default:
       return "inconclusivo";
+  }
+}
+
+
+export function mapStatusSolicitacao(status: string): StatusSolicitacao {
+  switch (status.toUpperCase()) {
+    case "CONCLUIDO":
+    case "CONCLUÍDO":
+      return "concluido";
+
+    case "PENDENTE":
+      return "pendente";
+
+    default:
+      return "pendente"; 
   }
 }

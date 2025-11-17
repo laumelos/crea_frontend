@@ -71,6 +71,7 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
     const searchParams = useSearchParams();
     const id = Number(searchParams?.get("id"));
     const selectedRequest = data.find((item) => item.id === id);
+    console.log(selectedRequest);
 
     const subjects =  selectedRequest?.analises?.map((a) => ({
       id: a.id,
