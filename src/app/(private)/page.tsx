@@ -9,7 +9,7 @@ export default async function Dashboard() {
   let error: string | null = null;
 
   try {
-    const result = await fetch("http://10.220.12.62:8080/aprovia/api/aproveitamento/contagem-status");
+    const result = await fetch("http://10.220.2.138:8080/aprovia/api/aproveitamento/contagem-status");
     const response = await result.json();
     data = response;
   } catch (err) {
