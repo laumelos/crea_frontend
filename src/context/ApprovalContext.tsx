@@ -4,14 +4,16 @@ import { createContext, useContext, useState, useEffect, ReactNode } from "react
 
 interface Analise {
   id: number;
-  disciplinaOrigem: string;
+  disciplineOrigem: string;
   disciplinaEuro: string;
   ementaOrigem: string;
   ementaEuro: string;
   chOrigem: string;
   chEuro: string;
-  percentualCompativel: string;
+  percentualCompativelEmenta: string;
+  percentualCompativelCh: string;
   status: string;
+  justificativa: string;               
   nota: string;
   frequencia: string;
 }
@@ -43,8 +45,9 @@ export function ApprovalProvider({ children }: { children: ReactNode }) {
     async function fetchData() {
       try {
         setLoading(true);
-        const response = await fetch("/mockData.json");
+        const response = await fetch("/mockData.json"); //http://10.220.12.62:8080/aprovia/api/aproveitamento
         const result = await response.json();
+
         setData(result);
       } catch {
         setError("Erro ao carregar solicitações");
@@ -52,8 +55,7 @@ export function ApprovalProvider({ children }: { children: ReactNode }) {
         setLoading(false);
       }
     }
-
-    fetchData();
+      fetchData();
   }, []);
 
   return (

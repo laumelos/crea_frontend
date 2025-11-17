@@ -35,37 +35,36 @@ interface ApprovalTableProps {
 }
 
 interface Request {
-  nome: string
-  curso: string
+  nomeAluno: string
+  cursoDestino: string
   dataSolicitacao: string
-  prazoAnalise: string
+  dataAnalise: string
   analise?: boolean
 }
 
-
-
 export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
-  const { currentPage } = useApprovalPage();
+  const { currentPage, setCurrentRequestId } = useApprovalPage();
+
   const router = useRouter();
   const { data, loading, error } = useApproval();
-  const { setCurrentRequestId } = useApprovalPage();
 
-function handleSelectRequest(id: number) {
+  function handleSelectRequest(id: number) {
   setCurrentRequestId(id);
-  router.push(`/analiseDeDisciplina?id=${id}`); // ou o caminho certo da tela de análise
+  router.push(`/analiseDeDisciplina?id=${id}`);
 }
 
   const requests = data.map((item) => ({
      id: item.id,
-    nome: item.nomeAluno,
-    curso: item.cursoDestino,
+    nomeAluno: item.nomeAluno,
+    cursoDestino: item.cursoDestino,
     dataSolicitacao: new Date(item.dataSolicitacao).toLocaleDateString("pt-BR"),
-    prazoAnalise: new Date(item.dataAnalise).toLocaleDateString("pt-BR"),
-    analise: item.status !== "PENDENTE", 
+    dataAnalise: new Date(item.dataAnalise).toLocaleDateString("pt-BR"),
+    analise: item.status.toLowerCase() !== "pendente",
+
   }));
 
   function getStatus(req: Request): Status {
-  const prazoDate = new Date(req.prazoAnalise.split("/").reverse().join("-"));
+  const prazoDate = new Date(req.dataAnalise.split("/").reverse().join("-"));
   const today = new Date();
 
   if (req.analise) return "concluido";
@@ -82,12 +81,12 @@ function handleSelectRequest(id: number) {
   if (filters.searchTerm) {
   const term = filters.searchTerm.toLowerCase();
   filteredRequests = filteredRequests.filter((r) =>
-    r.nome.toLowerCase().includes(term)
+    r.nomeAluno.toLowerCase().includes(term)
   );
 }
 
   filteredRequests.sort((a, b) => {
-    const field = filters.orderBy === "requestDate" ? "dataSolicitacao" : "prazoAnalise";
+    const field = filters.orderBy === "requestDate" ? "dataSolicitacao" : "dataAnalise";
     const dateA = new Date(a[field].split("/").reverse().join("-"));
     const dateB = new Date(b[field].split("/").reverse().join("-"));
     return filters.orderDirection === "desc" ? +dateB - +dateA : +dateA - +dateB;
@@ -101,13 +100,16 @@ function handleSelectRequest(id: number) {
 
   if (loading) {
     return (
-        <Image 
-            src={loadingGif} // Passa o objeto completo 'StaticImageData'
-            alt="Carregando" 
-            unoptimized
-            width={50} 
-            height={50}
-        />
+      <div className="w-full flex flex-col items-center justify-center">
+          <Image 
+              src={loadingGif} 
+              alt="Carregando" 
+              unoptimized
+              width={100} 
+              height={100}
+          />
+          <h2>Carregando análises...</h2>
+        </div>
     );
   }
   return (
@@ -128,10 +130,10 @@ function handleSelectRequest(id: number) {
           {filteredRequests.length > 0 ? (
             filteredRequests.map((request, index) => (
               <TableRow key={index} className="hover:bg-gray-50 transition-colors">
-                <TableCell className="font-medium">{request.nome}</TableCell>
-                <TableCell>{request.curso}</TableCell>
+                <TableCell className="font-medium">{request.nomeAluno}</TableCell>
+                <TableCell>{request.cursoDestino}</TableCell>
                 <TableCell>{request.dataSolicitacao}</TableCell>
-                <TableCell>{request.prazoAnalise}</TableCell>
+                <TableCell>{request.dataAnalise}</TableCell>
                 <TableCell>
                   <StatusTag status={getStatus(request)} />
                 </TableCell>
@@ -140,8 +142,6 @@ function handleSelectRequest(id: number) {
                     currentPage == "approval" 
                   ? <Button label="Analisar" size="sm" icon buttonIcon="search" 
                     onClick={() => handleSelectRequest(request.id)}/>
-/*                                         onClick={() => router.push(`/analiseDeDisciplina?id=${request.id}`)}></Button>
- */
                   : <Button label="Baixar relatório" size="sm" icon buttonIcon="download" type="secondary"
                   onClick={() => (console.log("download"))}/>
                   }

@@ -24,7 +24,7 @@ export default function ApprovalHistorySection() {
 
 
     const [filters, setFilters] = useState({
-      orderBy: "prazoAnalise",
+      orderBy: "dataAnalise",
       orderDirection: "asc",
       status: ["concluido"],
       searchTerm: "",
@@ -32,7 +32,7 @@ export default function ApprovalHistorySection() {
 
     useEffect(() => {
       setFilters({
-        orderBy: "prazoAnalise",
+        orderBy: "dataAnalise",
         orderDirection: "asc",
         status: ["concluido"],
         searchTerm: "",

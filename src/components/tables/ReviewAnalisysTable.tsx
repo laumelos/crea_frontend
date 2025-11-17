@@ -12,20 +12,43 @@ import { motion } from "framer-motion";
 import { PiXBold } from "react-icons/pi";
 import { StatusTag } from "../ui/StatusTag";
 
+type Status = "aproveitavel" | "inconclusivo" | "naoAproveitavel";
+
+
 interface Request {
   id: number;
+  disciplineOrigem: string;
   disciplinaEuro: string;
-  disciplinaOrigem: string;
-  taxaEmenta: string;
-  taxaCh: string;
-  status: "aproveitavel" | "inconclusivo" | "naoAproveitavel";
   ementaOrigem: string;
-  ementaCeuma: string;
+  ementaEuro: string;
   chOrigem: string;
-  chCeuma: string;
-  notaMedia: string;
+  chEuro: string;
+  percentualCompativelEmenta: string;
+  percentualCompativelCh: string;
+  status: string;
+  justificativa: string;               
+  nota: string;
   frequencia: string;
 }
+
+
+function mapStatus(apiStatus: string): Status {
+  switch (apiStatus.toUpperCase()) {
+    case "APROVEITÁVEL":
+    case "APROVEITAVEL":
+      return "aproveitavel";
+    case "INCONCLUSIVO":
+      return "inconclusivo";
+    case "NÃO APROVEITÁVEL":
+    case "NAO APROVEITAVEL":
+    case "NAO_APROVEITAVEL":
+      return "naoAproveitavel";
+    default:
+      console.warn("Status desconhecido recebido da API:", apiStatus);
+      return "inconclusivo"; 
+  }
+}
+
 
 interface ReviewDetailsProps {
   subject: Request;
@@ -49,17 +72,15 @@ export function ReviewDetails({ subject, onClose }: ReviewDetailsProps) {
               <div
                 className={`flex flex-col relative before:content-['•'] before:text-6xl/6! before:absolute before:left-0 pl-8
                 ${
-                  subject.status === "aproveitavel"
+                 mapStatus(subject.status) === "aproveitavel"
                     ? "before:text-secondary-green"
-                    : subject.status === "inconclusivo"
+                    : mapStatus(subject.status) === "inconclusivo"
                     ? "before:text-secondary-yellow"
                     : "before:text-secondary-red"
                 }`}
               >
                 <h2 className="text-primary-600!">Revisão da análise</h2>
-                <h2>
-                  Lorem ipsum dolor sit amet consectetur. Blandit interdum dolor
-                  sed iaculis risus scelerisque amet.
+                <h2>{subject.justificativa}
                 </h2>
               </div>
               <PiXBold
@@ -81,18 +102,18 @@ export function ReviewDetails({ subject, onClose }: ReviewDetailsProps) {
               <TableBody>
                 <TableRow>
                   <TableCell className="w-min!">Ementa</TableCell>
-                  <TableCell>{subject.ementaCeuma}</TableCell>
+                  <TableCell>{subject.ementaEuro}</TableCell>
                   <TableCell>{subject.ementaOrigem}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell className="w-min!">Carga horária</TableCell>
-                  <TableCell>{subject.chCeuma}</TableCell>
+                  <TableCell>{subject.chEuro}</TableCell>
                   <TableCell>{subject.chOrigem}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell className="w-min!">Média</TableCell>
                   <TableCell>-</TableCell>
-                  <TableCell>{subject.notaMedia}</TableCell>
+                  <TableCell>{subject.nota}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell className="w-min!">Frequência</TableCell>
