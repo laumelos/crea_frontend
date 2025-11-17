@@ -14,7 +14,7 @@ import {
 
 import { Button } from "../ui/Button"
 import { StatusTag } from "../ui/StatusTag"
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {  useSearchParams } from "next/navigation";
 import { PiFileMagnifyingGlass, PiX, PiXBold} from "react-icons/pi"
 import { AnimatePresence } from "framer-motion"; 
@@ -71,9 +71,9 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
     const searchParams = useSearchParams();
     const id = Number(searchParams?.get("id"));
     const selectedRequest = data.find((item) => item.id === id);
-    console.log(selectedRequest);
 
-    const subjects =  selectedRequest?.analises?.map((a) => ({
+  const subjects = useMemo(() => {
+    return selectedRequest?.analises?.map((a) => ({
       id: a.id,
       disciplineOrigem: a.disciplineOrigem,
       disciplinaEuro: a.disciplinaEuro,
@@ -88,7 +88,7 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
       nota: a.nota,
       frequencia: a.frequencia,
     })) ?? [];
-
+    }, [selectedRequest]);
   const [selected, setSelected] = useState<number[]>([]);
 
   const [expandedRow, setExpandedRow] = useState<number | null>(null);
