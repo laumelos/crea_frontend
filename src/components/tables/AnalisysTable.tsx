@@ -32,18 +32,19 @@ interface AnalisysTableProps {
 }
 
 interface Request {
-  id: number
-  disciplinaEuro: string
-  disciplinaOrigem: string
-  taxaEmenta: string
-  taxaCh: string
-  status: Status
-  ementaOrigem: string
-  ementaCeuma: string
-  chOrigem: string
-  chCeuma: string
-  notaMedia: string
-  frequencia: string
+  id: number;
+  disciplineOrigem: string;
+  disciplinaEuro: string;
+  ementaOrigem: string;
+  ementaEuro: string;
+  chOrigem: string;
+  chEuro: string;
+  percentualCompativelEmenta: string;
+  percentualCompativelCh: string;
+  status: string;
+  justificativa: string;               
+  nota: string;
+  frequencia: string;
 }
 
 function mapStatus(apiStatus: string): Status {
@@ -55,10 +56,11 @@ function mapStatus(apiStatus: string): Status {
       return "inconclusivo";
     case "NÃO APROVEITÁVEL":
     case "NAO APROVEITAVEL":
+    case "NAO_APROVEITAVEL":
       return "naoAproveitavel";
     default:
       console.warn("Status desconhecido recebido da API:", apiStatus);
-      return "inconclusivo"; // valor neutro de fallback
+      return "inconclusivo"; 
   }
 }
 
@@ -72,16 +74,17 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
 
     const subjects =  selectedRequest?.analises?.map((a) => ({
       id: a.id,
+      disciplineOrigem: a.disciplineOrigem,
       disciplinaEuro: a.disciplinaEuro,
-      disciplinaOrigem: a.disciplinaOrigem,
-      taxaEmenta: a.percentualCompativel,
-      taxaCh: `${a.chOrigem}/${a.chEuro}`,
+      percentualCompativelEmenta: a.percentualCompativelEmenta,
+      percentualCompativelCh: a.percentualCompativelCh,
       status: mapStatus(a.status),
       ementaOrigem: a.ementaOrigem,
-      ementaCeuma: a.ementaEuro,
+      ementaEuro: a.ementaEuro,
       chOrigem: a.chOrigem,
-      chCeuma: a.chEuro,
-      notaMedia: a.nota,
+      chEuro: a.chEuro,
+      justificativa: a.justificativa ?? 'Nenhuma justificativa fornecida.',
+      nota: a.nota,
       frequencia: a.frequencia,
     })) ?? [];
 
@@ -122,18 +125,20 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
   }
 
   function reviewAnalisys(id: number){
-    console.log("oi clicou " + id)
     setExpandedRow((prev) => (prev === id ? null : id));  }
 
    if (loading) {
     return (
-        <Image 
-            src={loadingGif} // Passa o objeto completo 'StaticImageData'
-            alt="Carregando" 
-            unoptimized
-            width={50} 
-            height={50}
-        />
+      <div className="w-full flex flex-col items-center justify-center">
+          <Image 
+              src={loadingGif} 
+              alt="Carregando" 
+              unoptimized
+              width={100} 
+              height={100}
+          />
+          <h2>Carregando análises...</h2>
+        </div>
     );
   }
   return (
@@ -156,9 +161,9 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
               <React.Fragment key={subject.id}>
                 <TableRow className="hover:bg-primary-50 transition-colors">
                   <TableCell className="font-medium">{subject.disciplinaEuro}</TableCell>
-                  <TableCell>{subject.disciplinaOrigem}</TableCell>
-                  <TableCell>{subject.taxaEmenta}</TableCell>
-                  <TableCell>{subject.taxaCh}</TableCell>
+                  <TableCell>{subject.disciplineOrigem}</TableCell>
+                  <TableCell>{subject.percentualCompativelEmenta}%</TableCell>
+                  <TableCell>{subject.percentualCompativelCh}%</TableCell>
                   <TableCell>
                     <StatusTag status={subject.status}/>
                   </TableCell>

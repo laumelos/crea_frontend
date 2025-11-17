@@ -23,7 +23,7 @@ export default function ApprovalSection() {
   }
 
     const [filters, setFilters] = useState({
-      orderBy: "prazoAnalise",
+      orderBy: "dataAnalise",
       orderDirection: "asc",
       status: ["pendente", "atrasado"],
       searchTerm: "",
@@ -31,7 +31,7 @@ export default function ApprovalSection() {
 
     useEffect(() => {
       setFilters({
-        orderBy: "prazoAnalise",
+        orderBy: "dataAnalise",
         orderDirection: "asc",
         status: ["pendente", "atrasado"],
         searchTerm: "",
