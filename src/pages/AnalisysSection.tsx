@@ -20,12 +20,30 @@ export default function AnalisysSection(){
   const id = Number(searchParams?.get("id"));
   const selectedRequest = data.find((item) => item.id === id);
 
-  function handleConfirm() {
-    console.log("✅ Disciplinas selecionadas:", selected);
-    setIsModalOpen(true);
-/*     await api.put(`/solicitacoes/${currentRequestId}/status`, {
-  status: "CONCLUIDA"
-}); */
+  async function handleConfirm() {
+  console.log("Selecionadas:", selected);
+
+  const body = {
+    aproveitamentoId: id, // ← NOME CORRETO
+    disciplinasAproveitadas: selected.map((analiseId) => ({
+      analiseId
+    }))
+  };
+
+  const response = await fetch(
+    "http://10.220.2.148:8080/aprovia/api/aproveitamento/aprovadas",
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }
+  );
+
+  if (!response.ok) {
+    console.error("Erro:", await response.text());
+  }
+
+  setIsModalOpen(true);
 
   }
     return (
@@ -36,8 +54,8 @@ export default function AnalisysSection(){
                 
                 <a href="/aproveitamentos" className="flex gap-2"><PiCaretLeft size={18} className="text-primary-300"/>Voltar</a>
                 </span>
-                <Button className="w-auto!" type="secondary" label="Baixar histórico" icon buttonIcon="download"></Button>
-            </div>
+{/*                 <Button className="w-auto!" type="secondary" label="Baixar histórico" icon buttonIcon="download"></Button>
+ */}            </div>
             <PageHeader  
             title={selectedRequest?.nomeAluno ?? "Solicitação"}
             description={selectedRequest?.cursoDestino ?? "Curso não informado"}

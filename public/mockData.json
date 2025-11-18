@@ -5,7 +5,7 @@
     "cursoDestino": "Engenharia de Software",
     "dataSolicitacao": "2025-02-10",
     "dataAnalise": "2025-02-15",
-    "status": "PENDENTE",
+    "status": "ATRASADO",
     "pipelineId": "e526de8a-a5db-4eae-8852-ef5e0fb047f0",
     "analises": [
       {
@@ -130,7 +130,7 @@
         "chEuro": "60h",
         "percentualCompativelCh": "80%",
         "percentualCompativelEmenta": "82%",
-        "status": "APROVEITÁVEL",
+        "status": "NAO_APROVEITAVEL",
         "justificativa": "Diferenças conceituais grandes.",
         "nota": "8.7",
         "frequencia": "90%"

@@ -28,7 +28,7 @@ type Status = "aproveitavel" | "inconclusivo" | "naoAproveitavel";
 
 interface AnalisysTableProps {
   onCountChange?: (count: number) => void; 
-  onSelectionChange?: (selected: Request[]) => void; 
+  onSelectionChange?: (selectedIds: number[]) => void; 
 }
 
 interface Request {
@@ -112,12 +112,16 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
     }
   }, [onCountChange]);
 
-  useEffect(() => {
-    if (onSelectionChange) {
-      const selectedSubjects = subjects.filter((s) => selected.includes(s.id));
-      onSelectionChange(selectedSubjects);
-    }
-  }, [selected, onSelectionChange]);
+useEffect(() => {
+  if (onSelectionChange) {
+    const ids = subjects
+      .filter((s) => selected.includes(s.id))
+      .map((s) => s.id);
+
+    onSelectionChange(ids);
+  }
+}, [selected, onSelectionChange, subjects]);
+
 
   function toggleSelect(id: number) {
     setSelected((prev) =>
@@ -147,7 +151,7 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
       <Table>
         <TableHeader className="bg-gray-50">
           <TableRow>
-            <TableHead>Disciplina Ceuma</TableHead>
+            <TableHead>Disciplina Euro</TableHead>
             <TableHead>Disciplina IES origem</TableHead>
             <TableHead>CH (%)</TableHead>
             <TableHead>Ementa (%)</TableHead>
@@ -163,8 +167,8 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
                 <TableRow className="hover:bg-primary-50 transition-colors">
                   <TableCell className="font-medium">{subject.disciplinaEuro}</TableCell>
                   <TableCell>{subject.disciplineOrigem}</TableCell>
-                  <TableCell>{subject.percentualCompativelEmenta}%</TableCell>
-                  <TableCell>{subject.percentualCompativelCh}%</TableCell>
+                  <TableCell>{subject.percentualCompativelEmenta}</TableCell>
+                  <TableCell>{subject.percentualCompativelCh}</TableCell>
                   <TableCell>
                     <StatusTag status={subject.status}/>
                   </TableCell>

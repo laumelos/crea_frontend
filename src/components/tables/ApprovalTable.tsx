@@ -40,6 +40,7 @@ interface Request {
   dataSolicitacao: string
   dataAnalise: string
   analise?: boolean
+  
 }
 
 export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
@@ -60,9 +61,10 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
     dataSolicitacao: new Date(item.dataSolicitacao).toLocaleDateString("pt-BR"),
     dataAnalise: new Date(item.dataAnalise).toLocaleDateString("pt-BR"),
     analise: item.status.toLowerCase() !== "pendente",
+  status: item.status.toLowerCase(), // 👈 agora vem do back
 
   }));
-
+/* 
   function getStatus(req: Request): Status {
   const prazoDate = new Date(req.dataAnalise.split("/").reverse().join("-"));
   const today = new Date();
@@ -70,12 +72,14 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
   if (req.analise) return "concluido";
   if (prazoDate < today) return "atrasado";
   return "pendente";
-}
+} */
 
   let filteredRequests = [...requests];
 
   if (filters.status.length > 0) {
-    filteredRequests = filteredRequests.filter((r) => filters.status.includes(getStatus(r)));
+filteredRequests = filteredRequests.filter((r) =>
+  filters.status.includes(r.status?.toLowerCase())
+);
   }
 
   if (filters.searchTerm) {
@@ -135,7 +139,7 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
                 <TableCell>{request.dataSolicitacao}</TableCell>
                 <TableCell>{request.dataAnalise}</TableCell>
                 <TableCell>
-                  <StatusTag status={getStatus(request)} />
+                  <StatusTag status={request.status?.toLowerCase() as Status} />
                 </TableCell>
                 <TableCell className="text-right">
                   {

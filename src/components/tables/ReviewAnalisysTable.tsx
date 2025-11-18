@@ -79,12 +79,12 @@ export function ReviewDetails({ subject, onClose }: ReviewDetailsProps) {
                     : "before:text-secondary-red"
                 }`}
               >
-                <h2 className="text-primary-600!">Revisão da análise</h2>
-                <h2>{subject.justificativa}
+                <h2 className="text-primary-600! w-auto">Revisão da análise</h2>
+                <h2 className="text-wrap">{subject.justificativa}
                 </h2>
               </div>
               <PiXBold
-                className="text-primary-300 cursor-pointer"
+                className="text-primary-300 cursor-pointer w-2"
                 size={22}
                 onClick={() => onClose(subject.id)}
               />

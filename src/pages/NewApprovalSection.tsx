@@ -89,7 +89,7 @@ export default function NovoAproveitamentoSection() {
     fd.append("historico_pdf", historico, historico.name);
     fd.append("ementa_pdf", ementa, ementa.name);
   
-    const url = "http://10.220.2.138:8080/aprovia/api/ementas/upload";
+    const url = "http://10.220.2.148:8080/aprovia/api/ementas/upload";
     const resp = await fetch(url, { method: "POST", body: fd });
   
     if (!resp.ok) {
