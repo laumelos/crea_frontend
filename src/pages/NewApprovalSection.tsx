@@ -9,6 +9,7 @@ import { IoCloudUploadOutline, IoAlertCircleOutline } from "react-icons/io5";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "../components/ui/Select";
 import  ResultModal  from "@/components/shared/ResultModal"
 import { useRouter } from "next/navigation";
+import axios from "axios"; // ← IMPORTAR AXIOS
 
 interface FileUpload {
   id: string;
@@ -79,43 +80,58 @@ export default function NovoAproveitamentoSection() {
   const isEnabled = Boolean(
     historicoFile?.completed &&
     ementaFile?.completed 
-    // cursoSelecionado &&
-    // gradeSelecionada
   );
 
-  
+  // ✅ FUNÇÃO COM AXIOS
   async function uploadArquivos(historico: File, ementa: File) {
     const fd = new FormData();
     fd.append("historico_pdf", historico, historico.name);
     fd.append("ementa_pdf", ementa, ementa.name);
   
     const url = "http://10.220.2.148:8080/aprovia/api/ementas/upload";
-    const resp = await fetch(url, { method: "POST", body: fd });
-  
-    if (!resp.ok) {
-      const text = await resp.text();
-      throw new Error(text || `Falha no upload (${resp.status})`);
+    
+    console.log("FormData sendo enviado:");
+    for (let [key, value] of fd.entries()) {
+      console.log(key, value);
     }
-  
-    try { return await resp.json(); } catch { return await resp.text(); }
+
+    try {
+      const response = await axios.post(url, fd, {
+        // Opcional: acompanhar progresso do upload
+        onUploadProgress: (progressEvent) => {
+          if (progressEvent.total) {
+            const percentCompleted = Math.round(
+              (progressEvent.loaded * 100) / progressEvent.total
+            );
+            console.log(`Upload: ${percentCompleted}%`);
+          }
+        },
+      });
+
+      return response.data;
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const errorMsg = error.response?.data || error.message;
+        throw new Error(errorMsg);
+      }
+      throw error;
+    }
   }
 
-  const handleIniciarAnalise = async () => {
+  const handleIniciarAnalise = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    
     if (!isEnabled || !historicoFile?.file || !ementaFile?.file) return;
   
     try {
       setUploadError(null);
       setIsUploading(true);
   
-      const validTypes = ["application/pdf", "image/png"];
-      for (const f of [historicoFile.file, ementaFile.file]) {
-        if (!validTypes.includes(f.type)) throw new Error("Apenas PDF ou PNG");
-      }
-  
       const result = await uploadArquivos(historicoFile.file, ementaFile.file);
+      console.log("Resposta do servidor:", result);
       setIsModalOpen(true);
     } catch (err: any) {
-      console.error(err);
+      console.error("Erro no upload:", err);
       setUploadError(err?.message ?? "Erro ao enviar os arquivos");
     } finally {
       setIsUploading(false);
@@ -128,9 +144,12 @@ export default function NovoAproveitamentoSection() {
         title="Novo Aproveitamento" 
         description="Aqui você pode enviar o histórico acadêmico do aluno para iniciar a análise automática de aproveitamento." 
       />
-
-      {/* Seção de Upload */}
-      <div className="space-y-6 bg-primary-50 p-4 sm:p-6 md:p-8 rounded-lg">
+      
+      <form 
+        onSubmit={handleIniciarAnalise}
+        encType="multipart/form-data"
+        className="space-y-6 bg-primary-50 p-4 sm:p-6 md:p-8 rounded-lg"
+      >
         <div>
           <h3 className="text-base font-medium text-primary-600 mb-1">
             Anexe os documentos do IES de origem do aluno
@@ -140,6 +159,13 @@ export default function NovoAproveitamentoSection() {
             Se o arquivo estiver com má qualidade de digitalização a análise poderá ser imprecisa
           </p>
         </div>
+
+        {/* Mensagem de erro */}
+        {uploadError && (
+          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+            {uploadError}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {/* Upload Histórico */}
@@ -168,7 +194,6 @@ export default function NovoAproveitamentoSection() {
                     {historicoFile.file.name} {formatFileSize(historicoFile.file.size)}
                   </div>
                   
-                  {/* Progress bar durante upload */}
                   {!historicoFile.completed && (
                     <div className="mt-3">
                       <Upload.Progress value={historicoFile.progress} />
@@ -194,6 +219,7 @@ export default function NovoAproveitamentoSection() {
                   </Upload.Label>
                   <Upload.Input 
                     id="historico-upload"
+                    name="historico_pdf"
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) handleFileUpload(file, 'historico');
@@ -209,7 +235,6 @@ export default function NovoAproveitamentoSection() {
             <Upload.Root>
               {ementaFile ? (
                 <div className="w-full rounded-lg p-4">
-                  {/* Ícone PDF */}
                    <div className="flex flex-col items-center mb-4 py-4 bg-primary-200 rounded">
                     <div className="w-16 h-16rounded flex items-center justify-center mb-2">
                       <FileText className="w-8 h-8 text-primary-600" />
@@ -217,7 +242,6 @@ export default function NovoAproveitamentoSection() {
                     <span className="text-xs text-primary-600 font-medium">PDF</span>
                   </div>
                   
-                  {/* Nome e status */}
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2 flex-1 min-w-0">
                       <Check className="w-4 h-4 text-primary-500 shrink-0" />
@@ -229,12 +253,10 @@ export default function NovoAproveitamentoSection() {
                     />
                   </div>
                   
-                  {/* Nome do arquivo e tamanho */}
                   <div className="text-sm text-primary-600 truncate">
                     {ementaFile.file.name} {formatFileSize(ementaFile.file.size)}
                   </div>
                   
-                  {/* Progress bar durante upload */}
                   {!ementaFile.completed && (
                     <div className="mt-3">
                       <Upload.Progress value={ementaFile.progress} />
@@ -260,6 +282,7 @@ export default function NovoAproveitamentoSection() {
                   </Upload.Label>
                   <Upload.Input 
                     id="ementa-upload"
+                    name="ementa_pdf"
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) handleFileUpload(file, 'ementa');
@@ -271,51 +294,17 @@ export default function NovoAproveitamentoSection() {
           </div>
         </div>
 
-        {/* Selects */}
-        {/* <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8">
-          <div>
-            <label className="block text-sm font-medium text-primary-600 mb-2">
-              Selecione o curso em que o aluno deseja ingressar
-            </label>
-            <Select value={cursoSelecionado} onValueChange={setCursoSelecionado}>
-              <SelectTrigger>
-                <SelectValue placeholder="Selecione" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="engenharia">Engenharia de Software</SelectItem>
-                <SelectItem value="ads">Análise e Desenvolvimento de Sistemas</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-primary-600 mb-2">
-              Selecione uma grade do curso para realizar a análise
-            </label>
-            <Select value={gradeSelecionada} onValueChange={setGradeSelecionada}>
-              <SelectTrigger>
-                <SelectValue placeholder="Selecione" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="2024">Grade 2024</SelectItem>
-                <SelectItem value="2023">Grade 2023</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div> */}
-
         {/* Botão Iniciar Análise */}
         <div className="flex justify-center md:justify-end ">
-          <UIButton
-            label="Iniciar análise"
-            buttonIcon="arrow"
-            size="xl"
-            active={isEnabled}
-            disabled={!isEnabled}
-            onClick={handleIniciarAnalise}
-          />
+          <button 
+            type="submit"
+            disabled={!isEnabled || isUploading}
+            className="px-6 py-3 bg-primary-500 text-white rounded hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isUploading ? "Enviando..." : "Iniciar análise"}
+          </button>
         </div>
-      </div>
+      </form>
 
       <ResultModal
         isModalOpen={isModalOpen}
@@ -329,5 +318,3 @@ export default function NovoAproveitamentoSection() {
     </div>
   );
 }
-
-
