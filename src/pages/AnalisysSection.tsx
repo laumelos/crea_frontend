@@ -21,27 +21,26 @@ export default function AnalisysSection(){
   const selectedRequest = data.find((item) => item.id === id);
 
   async function handleConfirm() {
-  console.log("Selecionadas:", selected);
 
   const body = {
-    aproveitamentoId: id, // ← NOME CORRETO
+    aproveitamentoId: id,
     disciplinasAproveitadas: selected.map((analiseId) => ({
       analiseId
     }))
   };
-
+/* 
   const response = await fetch(
     "http://10.220.2.148:8080/aprovia/api/aproveitamento/aprovadas",
     {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-    }
+    } 
   );
 
   if (!response.ok) {
     console.error("Erro:", await response.text());
-  }
+  }*/
 
   setIsModalOpen(true);
 
@@ -76,8 +75,8 @@ export default function AnalisysSection(){
           nome: selectedRequest?.nomeAluno ?? "Solicitação",
           curso: selectedRequest?.cursoDestino ?? "Curso não informado",
           disciplinas: selected?.length ?? 0,
-          solicitacao: selectedRequest?.dataSolicitacao ?? "Data da solicitação",
-          conferencia: selectedRequest?.dataAnalise ?? "Data da análise",
+          solicitacao: new Date(selectedRequest?.dataSolicitacao ?? "Data da solicitação"),
+          conferencia: new Date(selectedRequest?.dataAnalise ?? "Data da análise"),
         }}
 />
       </div>

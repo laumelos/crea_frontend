@@ -23,48 +23,12 @@ import { ReviewDetails } from "@/components/tables/ReviewAnalisysTable";
 import { useApproval } from "@/context/ApprovalContext";
 import loadingGif from "@/assets/loading.gif"
 import Image from 'next/image';
-
-type Status = "aproveitavel" | "inconclusivo" | "naoAproveitavel";
+import {mapStatusAnalise} from "@/types/aprovia"
 
 interface AnalisysTableProps {
   onCountChange?: (count: number) => void; 
   onSelectionChange?: (selectedIds: number[]) => void; 
 }
-
-interface Request {
-  id: number;
-  disciplineOrigem: string;
-  disciplinaEuro: string;
-  ementaOrigem: string;
-  ementaEuro: string;
-  chOrigem: string;
-  chEuro: string;
-  percentualCompativelEmenta: string;
-  percentualCompativelCh: string;
-  status: string;
-  justificativa: string;               
-  nota: string;
-  frequencia: string;
-}
-
-function mapStatus(apiStatus: string): Status {
-  switch (apiStatus.toUpperCase()) {
-    case "APROVEITÁVEL":
-    case "APROVEITAVEL":
-      return "aproveitavel";
-    case "INCONCLUSIVO":
-      return "inconclusivo";
-    case "NÃO APROVEITÁVEL":
-    case "NAO APROVEITAVEL":
-    case "NAO_APROVEITAVEL":
-      return "naoAproveitavel";
-    default:
-      console.warn("Status desconhecido recebido da API:", apiStatus);
-      return "inconclusivo"; 
-  }
-}
-
-
 export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTableProps) {
 
     const { data, loading } = useApproval();
@@ -79,7 +43,7 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
       disciplinaEuro: a.disciplinaEuro,
       percentualCompativelEmenta: a.percentualCompativelEmenta,
       percentualCompativelCh: a.percentualCompativelCh,
-      status: mapStatus(a.status),
+      status: mapStatusAnalise(a.status),       
       ementaOrigem: a.ementaOrigem,
       ementaEuro: a.ementaEuro,
       chOrigem: a.chOrigem,
@@ -105,14 +69,13 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
       }
   }, [subjects, selected.length]);
 
-
   useEffect(() => {
     if (onCountChange) {
       onCountChange(subjects.length);
     }
   }, [onCountChange]);
 
-useEffect(() => {
+  useEffect(() => {
   if (onSelectionChange) {
     const ids = subjects
       .filter((s) => selected.includes(s.id))
@@ -121,7 +84,6 @@ useEffect(() => {
     onSelectionChange(ids);
   }
 }, [selected, onSelectionChange, subjects]);
-
 
   function toggleSelect(id: number) {
     setSelected((prev) =>
@@ -139,7 +101,7 @@ useEffect(() => {
               src={loadingGif} 
               alt="Carregando" 
               unoptimized
-              width={100} 
+              width={100}
               height={100}
           />
           <h2>Carregando análises...</h2>
@@ -162,13 +124,13 @@ useEffect(() => {
 
          <TableBody>
           {subjects.length > 0 ? (
-            subjects.map((subject, index) => (
+            subjects.map((subject) => (
               <React.Fragment key={subject.id}>
                 <TableRow className="hover:bg-primary-50 transition-colors">
                   <TableCell className="font-medium">{subject.disciplinaEuro}</TableCell>
                   <TableCell>{subject.disciplineOrigem}</TableCell>
-                  <TableCell>{subject.percentualCompativelEmenta}</TableCell>
-                  <TableCell>{subject.percentualCompativelCh}</TableCell>
+                  <TableCell>{subject.percentualCompativelEmenta}%</TableCell>
+                  <TableCell>{subject.percentualCompativelCh}%</TableCell>
                   <TableCell>
                     <StatusTag status={subject.status}/>
                   </TableCell>

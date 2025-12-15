@@ -20,8 +20,8 @@ import { useRouter } from "next/navigation";
 import { useApproval } from "@/context/ApprovalContext";
 import loadingGif from "@/assets/loading.gif"
 import Image from 'next/image';
+import { mapStatusSolicitacao, StatusSolicitacao } from "@/types/aprovia";
 
-type Status = "pendente" | "atrasado" | "concluido"
 
 interface ApprovalTableProps {
   filters: {
@@ -32,15 +32,6 @@ interface ApprovalTableProps {
   };
   onCountChange?: (count: number) => void; 
   onSelectRequest: (id: number) => void;
-}
-
-interface Request {
-  nomeAluno: string
-  cursoDestino: string
-  dataSolicitacao: string
-  dataAnalise: string
-  analise?: boolean
-  
 }
 
 export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
@@ -61,25 +52,17 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
     dataSolicitacao: new Date(item.dataSolicitacao).toLocaleDateString("pt-BR"),
     dataAnalise: new Date(item.dataAnalise).toLocaleDateString("pt-BR"),
     analise: item.status.toLowerCase() !== "pendente",
-  status: item.status.toLowerCase(), // 👈 agora vem do back
+    status: mapStatusSolicitacao(item.status),
 
   }));
-/* 
-  function getStatus(req: Request): Status {
-  const prazoDate = new Date(req.dataAnalise.split("/").reverse().join("-"));
-  const today = new Date();
 
-  if (req.analise) return "concluido";
-  if (prazoDate < today) return "atrasado";
-  return "pendente";
-} */
 
   let filteredRequests = [...requests];
 
   if (filters.status.length > 0) {
-filteredRequests = filteredRequests.filter((r) =>
-  filters.status.includes(r.status?.toLowerCase())
-);
+    filteredRequests = filteredRequests.filter((r) =>
+      filters.status.includes(r.status?.toLowerCase())
+    );
   }
 
   if (filters.searchTerm) {
@@ -139,7 +122,7 @@ filteredRequests = filteredRequests.filter((r) =>
                 <TableCell>{request.dataSolicitacao}</TableCell>
                 <TableCell>{request.dataAnalise}</TableCell>
                 <TableCell>
-                  <StatusTag status={request.status?.toLowerCase() as Status} />
+                  <StatusTag status={request.status?.toLowerCase() as StatusSolicitacao} />
                 </TableCell>
                 <TableCell className="text-right">
                   {

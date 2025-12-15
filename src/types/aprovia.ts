@@ -72,6 +72,9 @@ export function mapStatusSolicitacao(status: string): StatusSolicitacao {
     case "CONCLUÍDO":
       return "concluido";
 
+    case "ATRASADO":
+     return "atrasado";
+     
     case "PENDENTE":
       return "pendente";
 

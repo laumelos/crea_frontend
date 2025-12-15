@@ -10,16 +10,14 @@ import {
 } from "../ui/Dialog";
 import { FileText, FilePlus, Check, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { PiXBold } from "react-icons/pi";
 import { Button } from "../ui/Button";
-
 
 interface InfoData {
   nome: string;
   curso: string;
   disciplinas: number;
-  solicitacao: string;
-  conferencia: string;
+  solicitacao: Date;
+  conferencia: Date;
 }
 
 interface ResultModalProps {
@@ -50,14 +48,21 @@ export default function ResultModal({
 
     const isError = type === "error";
 
+const formattedDataSolicitacao = (infoData?.solicitacao.toString() === 'Invalid Date') 
+    ? infoData?.solicitacao // Fallback para o valor original se for inválido
+    : infoData?.solicitacao.toLocaleDateString('pt-BR');
+
+const formattedDataConferencia = (infoData?.conferencia.toString() === 'Invalid Date') 
+    ? infoData?.conferencia // Fallback para o valor original se for inválido
+    : infoData?.conferencia.toLocaleDateString('pt-BR');
   return (
+    
     <Dialog 
     open={isModalOpen} 
     onOpenChange={(open) => {setIsModalOpen(open); if (!open) {router.push("/aproveitamentos");}
     }}>
       <DialogContent className="w-5/6 max-w-5/6 md:w-auto md:max-w-2/4  [&>button>*]:w-8! [&>button>*]:h-8!">
         <DialogHeader className="flex flex-col items-center text-center space-y-4">
-          {/* Círculo azul com checkmark */}
           <div className="w-20 h-20 rounded-full bg-primary-500 flex items-center justify-center">
             {(type == "success") ? 
             <Check className="w-10 h-10 text-white" strokeWidth={3} />
@@ -102,13 +107,13 @@ export default function ResultModal({
               <span className="font-medium text-primary-300">
                 Data da solicitação:
               </span>
-              <span className="text-primary-600">{infoData.solicitacao}</span>
+              <span className="text-primary-600">{formattedDataSolicitacao?.toString()}</span>
             </div>
             <div className="px-4 py-3 flex justify-between">
               <span className="font-medium text-primary-300">
                 Data da conferência:
               </span>
-              <span className="text-primary-600">{infoData.conferencia}</span>
+              <span className="text-primary-600">{formattedDataConferencia?.toString()}</span>
             </div>
           </div>
         )}
@@ -150,8 +155,6 @@ export default function ResultModal({
           onClick={() => console.log("Baixar relatório")}
           >
           </Button>
-
-          
         }
       </DialogContent>
     </Dialog>

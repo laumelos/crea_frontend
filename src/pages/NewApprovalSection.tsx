@@ -92,7 +92,7 @@ export default function NovoAproveitamentoSection() {
     
     console.log("FormData sendo enviado:");
     for (let [key, value] of fd.entries()) {
-      console.log(key, value);
+      console.log(key, value); 
     }
 
     try {
@@ -220,6 +220,8 @@ export default function NovoAproveitamentoSection() {
                   <Upload.Input 
                     id="historico-upload"
                     name="historico_pdf"
+                    accept="application/pdf"
+
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) handleFileUpload(file, 'historico');
@@ -283,6 +285,7 @@ export default function NovoAproveitamentoSection() {
                   <Upload.Input 
                     id="ementa-upload"
                     name="ementa_pdf"
+                    accept="application/pdf"
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) handleFileUpload(file, 'ementa');
@@ -294,12 +297,14 @@ export default function NovoAproveitamentoSection() {
           </div>
         </div>
 
+        {/* Selects */} <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8"> <div> <label className="block text-sm font-medium text-[var(--color-primary-600)] mb-2"> Selecione o curso em que o aluno deseja ingressar </label> <Select value={cursoSelecionado} onValueChange={setCursoSelecionado}> <SelectTrigger> <SelectValue placeholder="Selecione" /> </SelectTrigger> <SelectContent> <SelectItem value="engenharia">Engenharia de Software</SelectItem> <SelectItem value="ads">Análise e Desenvolvimento de Sistemas</SelectItem> </SelectContent> </Select> </div> <div> <label className="block text-sm font-medium text-[var(--color-primary-600)] mb-2"> Selecione uma grade do curso para realizar a análise </label> <Select value={gradeSelecionada} onValueChange={setGradeSelecionada}> <SelectTrigger> <SelectValue placeholder="Selecione" /> </SelectTrigger> <SelectContent> <SelectItem value="2024">Grade 2024</SelectItem> <SelectItem value="2023">Grade 2023</SelectItem> </SelectContent> </Select> </div> </div>
+
         {/* Botão Iniciar Análise */}
         <div className="flex justify-center md:justify-end ">
           <button 
             type="submit"
             disabled={!isEnabled || isUploading}
-            className="px-6 py-3 bg-primary-500 text-white rounded hover:bg-primary-600 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-3 bg-primary-500 text-primary-50! hover:scale-102 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isUploading ? "Enviando..." : "Iniciar análise"}
           </button>

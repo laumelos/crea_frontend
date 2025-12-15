@@ -10,51 +10,12 @@ import {
 } from "../ui/table";
 import { motion } from "framer-motion";
 import { PiXBold } from "react-icons/pi";
-import { StatusTag } from "../ui/StatusTag";
-
-type Status = "aproveitavel" | "inconclusivo" | "naoAproveitavel";
-
-
-interface Request {
-  id: number;
-  disciplineOrigem: string;
-  disciplinaEuro: string;
-  ementaOrigem: string;
-  ementaEuro: string;
-  chOrigem: string;
-  chEuro: string;
-  percentualCompativelEmenta: string;
-  percentualCompativelCh: string;
-  status: string;
-  justificativa: string;               
-  nota: string;
-  frequencia: string;
-}
-
-
-function mapStatus(apiStatus: string): Status {
-  switch (apiStatus.toUpperCase()) {
-    case "APROVEITÁVEL":
-    case "APROVEITAVEL":
-      return "aproveitavel";
-    case "INCONCLUSIVO":
-      return "inconclusivo";
-    case "NÃO APROVEITÁVEL":
-    case "NAO APROVEITAVEL":
-    case "NAO_APROVEITAVEL":
-      return "naoAproveitavel";
-    default:
-      console.warn("Status desconhecido recebido da API:", apiStatus);
-      return "inconclusivo"; 
-  }
-}
-
+import { Analise, mapStatusAnalise, StatusAnalise } from "@/types/aprovia"
 
 interface ReviewDetailsProps {
-  subject: Request;
+  subject: Analise;
   onClose: (id: number) => void;
 }
-
 export function ReviewDetails({ subject, onClose }: ReviewDetailsProps) {
   return (
     <motion.tr id="reviewAnalisysTable"
@@ -72,9 +33,9 @@ export function ReviewDetails({ subject, onClose }: ReviewDetailsProps) {
               <div
                 className={`flex flex-col relative before:content-['•'] before:text-6xl/6! before:absolute before:left-0 pl-8
                 ${
-                 mapStatus(subject.status) === "aproveitavel"
+                 mapStatusAnalise(subject.status) === "aproveitavel"
                     ? "before:text-secondary-green"
-                    : mapStatus(subject.status) === "inconclusivo"
+                    : mapStatusAnalise(subject.status) === "inconclusivo"
                     ? "before:text-secondary-yellow"
                     : "before:text-secondary-red"
                 }`}
@@ -94,7 +55,7 @@ export function ReviewDetails({ subject, onClose }: ReviewDetailsProps) {
               <TableHeader className="bg-primary-100 border-b border-gray-200 ">
                 <TableRow>
                   <TableHead className="w-min!">Componentes</TableHead>
-                  <TableHead>Disciplina Ceuma</TableHead>
+                  <TableHead>Disciplina Euro</TableHead>
                   <TableHead>Disciplina IES origem</TableHead>
                 </TableRow>
               </TableHeader>
