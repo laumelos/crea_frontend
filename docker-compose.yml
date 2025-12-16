@@ -14,8 +14,8 @@ services:
       - NEXT_TELEMETRY_DISABLED=1
     restart: unless-stopped
     networks:
-      - oxygenia_network
+      - network_aprovia
 
 networks:
-  oxygenia_network:
+  network_aprovia:
     external: true
