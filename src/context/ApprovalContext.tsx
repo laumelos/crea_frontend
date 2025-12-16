@@ -46,7 +46,7 @@ export function ApprovalProvider({ children }: { children: ReactNode }) {
       try {
         setLoading(true);
         const response = await fetch("/mockData.json"); 
-        //const response = await fetch("http://10.220.2.148:8080/aprovia/api/aproveitamento"); //http://10.220.12.62:8080/aprovia/api/aproveitamento
+        //const response = await fetch("http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento"); //http://10.220.12.62:8080/aprovia/api/aproveitamento
         const result = await response.json();
         setData(result);
       } catch {

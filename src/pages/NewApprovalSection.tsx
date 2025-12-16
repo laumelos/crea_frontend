@@ -88,7 +88,7 @@ export default function NovoAproveitamentoSection() {
     fd.append("historico_pdf", historico, historico.name);
     fd.append("ementa_pdf", ementa, ementa.name);
   
-    const url = "http://10.220.2.148:8080/aprovia/api/ementas/upload";
+    const url = "http://omega.ceuma.edu.br:8080/aprovia/api/ementas/upload";
     
     console.log("FormData sendo enviado:");
     for (let [key, value] of fd.entries()) {
