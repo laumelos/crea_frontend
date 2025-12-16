@@ -9,7 +9,7 @@ export default async function Dashboard() {
   let error: string | null = null;
 
   try {
-    const result = await fetch("http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento/contagem-status");
+    const result = await fetch("http://oxygenia-frontend-analise-aprov-estudos:8080/aprovia/api/aproveitamento/contagem-status");
     const response = await result.json();
     data = response;
   } catch (err) {
