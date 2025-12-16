@@ -1,0 +1,24 @@
+.build-image: &build-image
+  script:
+    - docker-compose -f docker-compose.yml up -d --build
+  before_script:
+    - docker --version
+    - echo "Limpando recursos Docker não utilizados..."
+    - docker container prune -f
+    - docker network prune -f
+    - docker volume prune -f
+    - echo "Criando network aprovia se não existir..."
+    - docker network create network_aprovia --subnet=172.37.0.0/16 || true
+  after_script:
+    - docker image prune -af
+
+stages:
+  - deploy
+
+deploy-staging:
+  stage: deploy
+  <<: *build-image
+  tags:
+    - docker.prod.omega
+  only:
+    - develop

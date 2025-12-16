@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  # Serviço de produção
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: oxygenia-frontend-analise-aprov-estudos
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+    restart: unless-stopped
+    networks:
+      - oxygenia-network
+
+networks:
+  oxygenia-network:
+    external: true
