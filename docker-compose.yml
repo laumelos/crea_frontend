@@ -14,8 +14,8 @@ services:
       - NEXT_TELEMETRY_DISABLED=1
     restart: unless-stopped
     networks:
-      - oxygenia-network
+      - oxygenia_network
 
 networks:
-  oxygenia-network:
+  oxygenia_network:
     external: true
