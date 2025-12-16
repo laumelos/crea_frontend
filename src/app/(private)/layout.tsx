@@ -1,21 +1,21 @@
 import Sidebar from "@/components/shared/layout/Sidebar";
-import Footer from "@/components/shared/layout/Footer"
+import Footer from "@/components/shared/layout/Footer";
+import { ApprovalPageProvider } from "@/context/ApprovalPageContext";
+
 export default function Privatelayout({
-    children,
-}:Readonly<{
-    children: React.ReactNode;
+  children,
+}: Readonly<{
+  children: React.ReactNode;
 }>) {
-    return (
-        <>
-        <Sidebar />
-        <div className="flex flex-col ml-16 md:ml-24 landscape:ml-0 h-screen max-h-screen w-full overflow-hidden">
+  return (
+    <ApprovalPageProvider>
+      <Sidebar />
+      <div className="flex flex-col ml-16 md:ml-24 landscape:ml-0 h-screen max-h-screen w-full overflow-hidden">
         <section className="flex flex-col flex-1 min-h-0 overflow-y-auto p-6 px-6 md:px-8 lg:px-12 bg-primary-100 w-full">
-            <main className="flex-1 min-h-0">{children}</main>
+          <main className="flex-1 min-h-0">{children}</main>
         </section>
         <Footer />
-        </div>
-
-        </>
-        
-    )
+      </div>
+    </ApprovalPageProvider>
+  );
 }
