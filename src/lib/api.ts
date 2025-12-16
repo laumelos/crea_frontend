@@ -1,4 +1,4 @@
-const DEFAULT_API_BASE_URL = "http://oxygenia-frontend-analise-aprov-estudos:8080/aprovia/api"
+const DEFAULT_API_BASE_URL = "http://oxygenia-api-analise-ementas:8080/aprovia/api"
 
 export function getApiBaseUrl(): string {
   const envUrl = process.env.NEXT_PUBLIC_API_BASE_URL;

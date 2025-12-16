@@ -88,7 +88,7 @@ export default function NovoAproveitamentoSection() {
     fd.append("historico_pdf", historico, historico.name);
     fd.append("ementa_pdf", ementa, ementa.name);
   
-    const url = "http://oxygenia-frontend-analise-aprov-estudos:8080/aprovia/api/ementas/upload";
+    const url = "http://oxygenia-api-analise-ementas:8080/aprovia/api/ementas/upload";
     
     console.log("FormData sendo enviado:");
     for (let [key, value] of fd.entries()) {
