@@ -5,7 +5,7 @@ import PageHeader from "@/components/shared/layout/PageHeader";
 import { useSearchParams } from "next/navigation";
 import {AnalisysTable} from "@/components/tables/AnalisysTable";
 import { Button } from "@/components/ui/Button";
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { PiCaretLeft } from "react-icons/pi";
 import ResultModal from "@/components/shared/ResultModal";
 import { useApprovalPage } from "@/context/ApprovalPageContext";
@@ -61,7 +61,9 @@ export default function AnalisysSection(){
             subtitle={`${selectedRequest?.analises.length ?? 0} disciplinas analisadas`}/>
         </div>
         <div className="w-full flex flex-col gap-4 items-start landscape:items-end">
-            <AnalisysTable  onCountChange={setCount} onSelectionChange={setSelected} />
+            <Suspense fallback={<div>Carregando tabela...</div>}>
+                <AnalisysTable  onCountChange={setCount} onSelectionChange={setSelected} />
+            </Suspense>
             {
             <Button label="Confirmar aproveitamento" onClick={handleConfirm}></Button>}
         </div>
