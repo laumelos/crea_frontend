@@ -8,12 +8,39 @@ import { Button } from "@/components/ui/Button"
 import { PiInstagramLogo, PiTwitterLogo, PiLinkedinLogo, PiWhatsappLogo, PiEye } from "react-icons/pi";
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import axios from "axios"
 
 export default function LoginPage () {
     const [showPassword, setShowPassword] = useState(false);
     const [password, setPassword] = useState ("")
+    const [username, setUsername] = useState("")
     const [isLoading, setisLoading] = useState (false)
+    const [error, setError] = useState("")
     const router = useRouter();
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setisLoading(true);
+        setError("");
+        try {
+            const response = await axios.post("http://omega.ceuma.edu.br:8080/aprovia/api/authentication/login", {
+                user: username,
+                password: password
+            });
+            const token = response.data.token; // Assuming the response has { token: "..." }
+            document.cookie = `token=${token}; path=/; samesite=strict`;
+            router.push("/");
+        } catch (err) {
+            console.error("Login error:", err);
+            if (axios.isAxiosError(err)) {
+                setError(err.response?.data?.message || "Erro no login. Verifique suas credenciais.");
+            } else {
+                setError("Erro inesperado. Tente novamente.");
+            }
+        } finally {
+            setisLoading(false);
+        }
+    }
 
     return(
         <div className="w-full h-screen flex ">
@@ -32,7 +59,7 @@ export default function LoginPage () {
                         />
                         <h1 className="text-3xl text-[32px] text-primary-600  text-center text-brand-text">Login</h1>
                         <p className="text-center text-brand-light text-sm mt-2 mb-6">Digite suas credenciais para acessar!</p>
-                        <form className="w-full flex flex-col justify-center gap-4">
+                        <form className="w-full flex flex-col justify-center gap-4" onSubmit={handleSubmit}>
                             <div className="">
                                 <label className="block text-brand-light text-sm mb-1 text-left" htmlFor="username">
                                     Usuário
@@ -42,6 +69,9 @@ export default function LoginPage () {
                                     id="username"
                                     type="text"
                                     placeholder="Digite seu usuário"
+                                    value={username}
+                                    onChange={(e) => setUsername(e.target.value)}
+                                    disabled={isLoading}
                                 />
                             </div>
                             <div className="relative">
@@ -65,14 +95,13 @@ export default function LoginPage () {
                                 <PiEye className="h-5 w-5 text-gray-400" />
                                 </button>
                             </div>
+                            {error && <p className="text-red-500 text-sm">{error}</p>}
                             <div className="flex items-center justify-between">
                                 <Button
-                                    label="Entrar"
+                                    label={isLoading ? "Entrando..." : "Entrar"}
                                     className="w-full!"
-                                    
-                                    onClick={() => {
-                                        router.push("/")
-                                    }}
+                                    buttonType="submit"
+                                    disabled={isLoading}
                                 />
                             </div>
                         </form>
