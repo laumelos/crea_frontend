@@ -84,7 +84,7 @@ export default function Sidebar() {
           />
         </nav>
       </div>
-
+{/* 
       {!collapsed && (
         <div className="relative w-full pr-4 sm:pr-8" ref={menuRef}>
           <div
@@ -125,7 +125,7 @@ export default function Sidebar() {
             </div>
           )}
         </div>
-      )}
+      )} */}
     </aside>
   );
 }

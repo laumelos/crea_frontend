@@ -9,6 +9,7 @@ import { PiInstagramLogo, PiTwitterLogo, PiLinkedinLogo, PiWhatsappLogo, PiEye }
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import axios from "axios"
+import { IoLogoInstagram, IoLogoLinkedin, IoLogoYoutube } from "react-icons/io5"
 
 export default function LoginPage () {
     const [showPassword, setShowPassword] = useState(false);
@@ -109,12 +110,11 @@ export default function LoginPage () {
                 </div>
                 <div className="w-full border-b border-gray-300"></div>
                 <div className="z-10 text-center w-full my-4 md:my-6 px-4">
-                    <div className="flex flex-col md:flex-row justify-center md:justify-between items-center gap-4 md:gap-2 w-full">
+                    <div className="flex flex-col md:flex-row justify-center md:justify-between items-center gap-4 md:gap-2 w-full px-8">
                         <div className="flex space-x-4 order-2 md:order-1">
-                            <a href="#" className="text-white! hover:opacity-80 transition-opacity"><PiTwitterLogo className="w-5 h-5 md:w-6 md:h-6" /></a>
-                            <a href="#" className="text-white! hover:opacity-80 transition-opacity"><PiInstagramLogo className="w-5 h-5 md:w-6 md:h-6" /></a>
-                            <a href="#" className="text-white! hover:opacity-80 transition-opacity"><PiLinkedinLogo className="w-5 h-5 md:w-6 md:h-6" /></a>
-                            <a href="#" className="text-white! hover:opacity-80 transition-opacity"><PiWhatsappLogo className="w-5 h-5 md:w-6 md:h-6" /></a>
+                            <a  href="https://www.instagram.com/oxygenihub/" target="_blank"><IoLogoInstagram size={24} className="text-primary-100"/></a>
+                            <a  href="https://www.linkedin.com/company/oxygeni/posts/?feedView=all" target="_blank"><IoLogoLinkedin size={24} className="text-primary-100"/></a>
+                            <a  href="https://www.youtube.com/@OxygeniHub" target="_blank"><IoLogoYoutube size={24} className="text-primary-100"/></a>
                         </div>
                         <p className="text-[10px] sm:text-xs text-white! order-3 md:order-2">Copyright © 2025 OxygenIDiT.<br className="hidden sm:block"/>Todos os direitos reservados.</p>
                         <div className="order-1 md:order-3">
@@ -129,7 +129,7 @@ export default function LoginPage () {
                     </div>
                 </div>
                 <Image
-                className="absolute w-full h-screen left-0 top-0 "
+                className="absolute w-full min-w-full left-0 top-0 "
                     src={backgroundImage}
                     alt=""
                 />
