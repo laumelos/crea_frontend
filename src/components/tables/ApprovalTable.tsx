@@ -49,8 +49,8 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
      id: item.id,
     nomeAluno: item.nomeAluno,
     cursoDestino: item.cursoDestino,
-    dataSolicitacao: new Date(item.dataSolicitacao).toLocaleDateString("pt-BR"),
-    dataAnalise: new Date(item.dataAnalise).toLocaleDateString("pt-BR"),
+    dataSolicitacao: (new Date(item.dataSolicitacao + "T00:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" })),
+    dataAnalise: (new Date(item.dataAnalise + "T00:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" })),
     analise: item.status.toLowerCase() !== "pendente",
     status: mapStatusSolicitacao(item.status),
 
