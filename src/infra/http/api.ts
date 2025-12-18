@@ -7,7 +7,7 @@ export const api = axios.create({
 })
 api.interceptors.request.use(
     async (config) => {
-        const token = Cookies.get('token')
+        const token = Cookies.get(process.env.NEXT_PUBLIC_TOKEN_NAME as string)
         if (token) {
             config.headers.Authorization = `Bearer ${token}`
         }

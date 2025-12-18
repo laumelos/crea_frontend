@@ -10,7 +10,7 @@ export default function Sidebar(){
                 <a  href="https://www.linkedin.com/company/oxygeni/posts/?feedView=all" target="_blank"><IoLogoLinkedin size={24} className="text-primary-600"/></a>
                 <a  href="https://www.youtube.com/@OxygeniHub" target="_blank"><IoLogoYoutube size={24} className="text-primary-600"/></a>
             </div>
-            <small className="hidden lg:block">Copyright © 2025 OxygeniDIT. <br></br> Todos os direitos reservados</small>
+            <small className="hidden lg:block text-center">Copyright © 2025 OxygeniDIT. <br></br> Todos os direitos reservados</small>
             <Image src={logoOxyegni} alt="Logo Oxygeni" className="h-24"/>
         </div>
     )

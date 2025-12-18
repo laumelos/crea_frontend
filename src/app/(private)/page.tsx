@@ -11,7 +11,7 @@ export default async function Dashboard() {
 
   try {
     const cookieStore = await cookies();
-    const token = cookieStore.get('token')?.value;
+    const token = cookieStore.get(process.env.NEXT_PUBLIC_TOKEN_NAME as string)?.value;
 
     if (!token) {
       error = "Token não encontrado. Faça login novamente.";
