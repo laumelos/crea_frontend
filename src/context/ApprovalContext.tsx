@@ -1,5 +1,6 @@
 "use client";
 
+import { api } from "@/infra/http/api";
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
 interface Analise {
@@ -45,9 +46,8 @@ export function ApprovalProvider({ children }: { children: ReactNode }) {
     async function fetchData() {
       try {
         setLoading(true);
-        const response = await fetch("/mockData.json"); 
-        //const response = await fetch("http://oxygenia-api-analise-ementas:8080/aprovia/api/aproveitamento"); //http://10.220.12.62:8080/aprovia/api/aproveitamento
-        const result = await response.json();
+        const response = await api.get<Solicitacao[]>("http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento");
+        const result = await response.data
         setData(result);
       } catch {
         setError("Erro ao carregar solicitações");

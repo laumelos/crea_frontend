@@ -9,6 +9,8 @@ import { PiInstagramLogo, PiTwitterLogo, PiLinkedinLogo, PiWhatsappLogo, PiEye }
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import axios from "axios"
+import { api } from "@/infra/http/api"
+import Cookies from "js-cookie"
 
 export default function LoginPage () {
     const [showPassword, setShowPassword] = useState(false);
@@ -23,12 +25,13 @@ export default function LoginPage () {
         setisLoading(true);
         setError("");
         try {
-            const response = await axios.post("http://omega.ceuma.edu.br:8080/aprovia/api/authentication/login", {
+            const response = await api.post("/authentication/login", {
                 user: username,
                 password: password
             });
-            const token = response.data.token; // Assuming the response has { token: "..." }
-            document.cookie = `token=${token}; path=/; samesite=strict`;
+            const token = response.data.token;
+            const tokenName = process.env.NEXT_PUBLIC_TOKEN_NAME as string
+            Cookies.set(tokenName, token)
             router.push("/");
         } catch (err) {
             console.error("Login error:", err);

@@ -10,6 +10,7 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from ".
 import  ResultModal  from "@/components/shared/ResultModal"
 import { useRouter } from "next/navigation";
 import axios from "axios"; // ← IMPORTAR AXIOS
+import {api} from "@/infra/http/api"
 
 interface FileUpload {
   id: string;
@@ -82,22 +83,18 @@ export default function NovoAproveitamentoSection() {
     ementaFile?.completed 
   );
 
-  // ✅ FUNÇÃO COM AXIOS
   async function uploadArquivos(historico: File, ementa: File) {
     const fd = new FormData();
     fd.append("historico_pdf", historico, historico.name);
     fd.append("ementa_pdf", ementa, ementa.name);
-  
-    const url = "http://oxygenia-api-analise-ementas:8080/aprovia/api/ementas/upload";
-    
+      
     console.log("FormData sendo enviado:");
     for (let [key, value] of fd.entries()) {
       console.log(key, value); 
     }
 
     try {
-      const response = await axios.post(url, fd, {
-        // Opcional: acompanhar progresso do upload
+      const response = await api.post("/ementas/upload", fd, {
         onUploadProgress: (progressEvent) => {
           if (progressEvent.total) {
             const percentCompleted = Math.round(
@@ -160,7 +157,6 @@ export default function NovoAproveitamentoSection() {
           </p>
         </div>
 
-        {/* Mensagem de erro */}
         {uploadError && (
           <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
             {uploadError}
@@ -168,7 +164,6 @@ export default function NovoAproveitamentoSection() {
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          {/* Upload Histórico */}
           <div>
             <Upload.Root>
               {historicoFile ? (
@@ -232,7 +227,6 @@ export default function NovoAproveitamentoSection() {
             </Upload.Root>
           </div>
 
-          {/* Upload Ementa */}
           <div>
             <Upload.Root>
               {ementaFile ? (
@@ -297,9 +291,8 @@ export default function NovoAproveitamentoSection() {
           </div>
         </div>
 
-        {/* Selects */} <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8"> <div> <label className="block text-sm font-medium text-[var(--color-primary-600)] mb-2"> Selecione o curso em que o aluno deseja ingressar </label> <Select value={cursoSelecionado} onValueChange={setCursoSelecionado}> <SelectTrigger> <SelectValue placeholder="Selecione" /> </SelectTrigger> <SelectContent> <SelectItem value="engenharia">Engenharia de Software</SelectItem> <SelectItem value="ads">Análise e Desenvolvimento de Sistemas</SelectItem> </SelectContent> </Select> </div> <div> <label className="block text-sm font-medium text-[var(--color-primary-600)] mb-2"> Selecione uma grade do curso para realizar a análise </label> <Select value={gradeSelecionada} onValueChange={setGradeSelecionada}> <SelectTrigger> <SelectValue placeholder="Selecione" /> </SelectTrigger> <SelectContent> <SelectItem value="2024">Grade 2024</SelectItem> <SelectItem value="2023">Grade 2023</SelectItem> </SelectContent> </Select> </div> </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8"> <div> <label className="block text-sm font-medium text-[var(--color-primary-600)] mb-2"> Selecione o curso em que o aluno deseja ingressar </label> <Select value={cursoSelecionado} onValueChange={setCursoSelecionado}> <SelectTrigger> <SelectValue placeholder="Selecione" /> </SelectTrigger> <SelectContent> <SelectItem value="engenharia">Engenharia de Software</SelectItem> <SelectItem value="ads">Análise e Desenvolvimento de Sistemas</SelectItem> </SelectContent> </Select> </div> <div> <label className="block text-sm font-medium text-[var(--color-primary-600)] mb-2"> Selecione uma grade do curso para realizar a análise </label> <Select value={gradeSelecionada} onValueChange={setGradeSelecionada}> <SelectTrigger> <SelectValue placeholder="Selecione" /> </SelectTrigger> <SelectContent> <SelectItem value="2024">Grade 2024</SelectItem> <SelectItem value="2023">Grade 2023</SelectItem> </SelectContent> </Select> </div> </div>
 
-        {/* Botão Iniciar Análise */}
         <div className="flex justify-center md:justify-end ">
           <button 
             type="submit"
