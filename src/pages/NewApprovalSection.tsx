@@ -2,14 +2,14 @@
 
 import PageHeader from "@/components/shared/layout/PageHeader";
 import { Upload } from "@/components/ui/Upload";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button as UIButton } from "../components/ui/Button";
 import { FileText, Check, FilePlus, Trash2 } from "lucide-react";
 import { IoCloudUploadOutline, IoAlertCircleOutline } from "react-icons/io5";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "../components/ui/Select";
 import  ResultModal  from "@/components/shared/ResultModal"
 import { useRouter } from "next/navigation";
-import axios from "axios"; // ← IMPORTAR AXIOS
+import axios from "axios";
 import {api} from "@/infra/http/api"
 
 interface FileUpload {
@@ -17,6 +17,11 @@ interface FileUpload {
   file: File;
   progress: number;
   completed: boolean;
+}
+
+interface CursoData {
+  CURSO: string;
+  CODGRADES: string[];
 }
 
 export default function NovoAproveitamentoSection() {
@@ -28,6 +33,45 @@ export default function NovoAproveitamentoSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  
+  // Estados para os dados da API
+  const [cursosData, setCursosData] = useState<CursoData[]>([]);
+  const [gradesDisponiveis, setGradesDisponiveis] = useState<string[]>([]);
+  const [loadingCursos, setLoadingCursos] = useState(false);
+
+  // Buscar cursos ao montar o componente
+  useEffect(() => {
+    buscarCursos();
+  }, []);
+
+  // Atualizar grades quando um curso for selecionado
+  useEffect(() => {
+    if (cursoSelecionado) {
+      const cursoEncontrado = cursosData.find(c => c.CURSO === cursoSelecionado);
+      if (cursoEncontrado) {
+        setGradesDisponiveis(cursoEncontrado.CODGRADES);
+      }
+      // Limpar grade selecionada quando trocar de curso
+      setGradeSelecionada("");
+    } else {
+      setGradesDisponiveis([]);
+      setGradeSelecionada("");
+    }
+  }, [cursoSelecionado, cursosData]);
+
+  const buscarCursos = async () => {
+    try {
+      setLoadingCursos(true);
+      const response = await api.get<CursoData[]>("http://omega.ceuma.edu.br:8080/aprovia/api/coordenador/cursos");
+      
+      setCursosData(response.data);
+    } catch (error) {
+      console.error("Erro ao buscar cursos:", error);
+      setUploadError("Erro ao carregar cursos");
+    } finally {
+      setLoadingCursos(false);
+    }
+  };
 
   const handleFileUpload = (
     file: File,
@@ -80,18 +124,23 @@ export default function NovoAproveitamentoSection() {
 
   const isEnabled = Boolean(
     historicoFile?.completed &&
-    ementaFile?.completed 
+    ementaFile?.completed &&
+    cursoSelecionado &&
+    gradeSelecionada
   );
 
   async function uploadArquivos(historico: File, ementa: File) {
     const fd = new FormData();
     fd.append("historico_pdf", historico, historico.name);
     fd.append("ementa_pdf", ementa, ementa.name);
+    fd.append("cursoDestino", cursoSelecionado);
+    fd.append("gradeDestino", gradeSelecionada);
       
     console.log("FormData sendo enviado:");
     for (let [key, value] of fd.entries()) {
       console.log(key, value); 
     }
+    console.log(fd)
 
     try {
       const response = await api.post("/ementas/upload", fd, {
@@ -216,7 +265,6 @@ export default function NovoAproveitamentoSection() {
                     id="historico-upload"
                     name="historico_pdf"
                     accept="application/pdf"
-
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) handleFileUpload(file, 'historico');
@@ -291,7 +339,65 @@ export default function NovoAproveitamentoSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8"> <div> <label className="block text-sm font-medium text-[var(--color-primary-600)] mb-2"> Selecione o curso em que o aluno deseja ingressar </label> <Select value={cursoSelecionado} onValueChange={setCursoSelecionado}> <SelectTrigger> <SelectValue placeholder="Selecione" /> </SelectTrigger> <SelectContent> <SelectItem value="engenharia">Engenharia de Software</SelectItem> <SelectItem value="ads">Análise e Desenvolvimento de Sistemas</SelectItem> </SelectContent> </Select> </div> <div> <label className="block text-sm font-medium text-[var(--color-primary-600)] mb-2"> Selecione uma grade do curso para realizar a análise </label> <Select value={gradeSelecionada} onValueChange={setGradeSelecionada}> <SelectTrigger> <SelectValue placeholder="Selecione" /> </SelectTrigger> <SelectContent> <SelectItem value="2024">Grade 2024</SelectItem> <SelectItem value="2023">Grade 2023</SelectItem> </SelectContent> </Select> </div> </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8">
+          <div>
+            <label className="block text-sm font-medium text-[var(--color-primary-600)] mb-2">
+              Selecione o curso em que o aluno deseja ingressar
+            </label>
+            <Select 
+              value={cursoSelecionado} 
+              onValueChange={setCursoSelecionado}
+              disabled={loadingCursos}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder={loadingCursos ? "Carregando..." : "Selecione"} />
+              </SelectTrigger>
+              <SelectContent>
+                {cursosData.map((cursoData) => (
+                  <SelectItem 
+                    key={cursoData.CURSO} 
+                    value={cursoData.CURSO}
+                  >
+                    {cursoData.CURSO}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-[var(--color-primary-600)] mb-2">
+              Selecione uma grade do curso para realizar a análise
+            </label>
+            <Select 
+              value={gradeSelecionada} 
+              onValueChange={setGradeSelecionada}
+              disabled={!cursoSelecionado || gradesDisponiveis.length === 0}
+            >
+              <SelectTrigger>
+                <SelectValue 
+                  placeholder={
+                    !cursoSelecionado 
+                      ? "Selecione um curso primeiro" 
+                      : gradesDisponiveis.length === 0
+                      ? "Nenhuma grade disponível"
+                      : "Selecione"
+                  } 
+                />
+              </SelectTrigger>
+              <SelectContent>
+                {gradesDisponiveis.map((grade) => (
+                  <SelectItem 
+                    key={grade} 
+                    value={grade}
+                  >
+                    Grade {grade}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
 
         <div className="flex justify-center md:justify-end ">
           <button 
