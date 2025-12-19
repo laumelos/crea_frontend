@@ -56,8 +56,17 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
 
   }));
 
+  //ocultar solicitações em processamento
+  function hasValidName(nome?: string) {
+    return Boolean(nome && nome.trim().length > 0);
+  }
 
   let filteredRequests = [...requests];
+
+  //ocultar solicitações em processamento
+  filteredRequests = filteredRequests.filter((r) =>
+    hasValidName(r.nomeAluno)
+  );
 
   if (filters.status.length > 0) {
     filteredRequests = filteredRequests.filter((r) =>
@@ -71,13 +80,18 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
     r.nomeAluno.toLowerCase().includes(term)
   );
 }
+filteredRequests.sort((a, b) => {
+  const field = filters.orderBy === "requestDate"
+    ? "dataSolicitacao"
+    : "dataAnalise";
 
-  filteredRequests.sort((a, b) => {
-    const field = filters.orderBy === "requestDate" ? "dataSolicitacao" : "dataAnalise";
-    const dateA = new Date(a[field].split("/").reverse().join("-"));
-    const dateB = new Date(b[field].split("/").reverse().join("-"));
-    return filters.orderDirection === "desc" ? +dateB - +dateA : +dateA - +dateB;
-  });
+  const dateA = new Date(a[field]); 
+  const dateB = new Date(b[field]);
+
+  return filters.orderDirection === "desc"
+    ? dateB.getTime() - dateA.getTime()
+    : dateA.getTime() - dateB.getTime();
+});
 
   useEffect(() => {
     if (onCountChange) {

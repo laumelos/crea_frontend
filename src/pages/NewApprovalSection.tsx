@@ -29,6 +29,20 @@ export default function NovoAproveitamentoSection() {
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
 
+  const MAX_HISTORICO_SIZE = 10 * 1024 * 1024; // 10 MB
+  const MAX_EMENTA_SIZE = 20 * 1024 * 1024;   // 20 MB
+
+
+ function validateFileSize(file: File, maxSize: number) {
+  if (file.size > maxSize) {
+    const maxMb = maxSize / (1024 * 1024);
+    setUploadError(`O arquivo excede o tamanho máximo de ${maxMb} MB.`);
+    return false;
+  }
+  return true;
+}
+
+
   const handleFileUpload = (
     file: File,
     type: 'historico' | 'ementa'
@@ -219,7 +233,14 @@ export default function NovoAproveitamentoSection() {
 
                     onChange={(e) => {
                       const file = e.target.files?.[0];
-                      if (file) handleFileUpload(file, 'historico');
+                      if (!file) return;
+
+                      if (!validateFileSize(file, MAX_HISTORICO_SIZE)) {
+                        e.target.value = "";
+                        return;
+                      }
+
+                      handleFileUpload(file, 'historico');
                     }}
                   />
                 </>
@@ -280,9 +301,16 @@ export default function NovoAproveitamentoSection() {
                     id="ementa-upload"
                     name="ementa_pdf"
                     accept="application/pdf"
-                    onChange={(e) => {
+                      onChange={(e) => {
                       const file = e.target.files?.[0];
-                      if (file) handleFileUpload(file, 'ementa');
+                      if (!file) return;
+
+                      if (!validateFileSize(file, MAX_EMENTA_SIZE)) {
+                        e.target.value = "";
+                        return;
+                      }
+
+                      handleFileUpload(file, 'ementa');
                     }}
                   />
                 </>
