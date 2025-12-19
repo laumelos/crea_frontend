@@ -55,31 +55,31 @@ export function ReviewDetails({ subject, onClose }: ReviewDetailsProps) {
               <TableHeader className="bg-primary-100 border-b border-gray-200 ">
                 <TableRow>
                   <TableHead className="w-min!">Componentes</TableHead>
-                  <TableHead>Disciplina Euro</TableHead>
-                  <TableHead>Disciplina IES origem</TableHead>
+                  <TableHead className="w-1/2!">Disciplina Euro</TableHead>
+                  <TableHead className="w-1/2!">Disciplina IES origem</TableHead>
                 </TableRow>
               </TableHeader>
 
               <TableBody>
                 <TableRow>
-                  <TableCell className="w-min!">Ementa</TableCell>
-                  <TableCell>{subject.ementaEuro}</TableCell>
-                  <TableCell>{subject.ementaOrigem}</TableCell>
+                  <TableCell className="w-2/12">Ementa</TableCell>
+                  <TableCell className="w-1/2!">{subject.ementaEuro}</TableCell>
+                  <TableCell className="w-1/2!">{subject.ementaOrigem}</TableCell>
                 </TableRow>
                 <TableRow>
-                  <TableCell className="w-min!">Carga horária</TableCell>
-                  <TableCell>{subject.chEuro}</TableCell>
-                  <TableCell>{subject.chOrigem}</TableCell>
+                  <TableCell className="w-2/12">Carga horária</TableCell>
+                  <TableCell className="w-1/2!">{subject.chEuro}</TableCell>
+                  <TableCell className="w-1/2!">{subject.chOrigem}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell className="w-min!">Média</TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>{subject.nota}</TableCell>
+                  <TableCell className="w-1/2!">-</TableCell>
+                  <TableCell className="w-1/2!">{subject.nota}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell className="w-min!">Frequência</TableCell>
-                  <TableCell>-</TableCell>
-                  <TableCell>{subject.frequencia}</TableCell>
+                  <TableCell className="w-1/2!">-</TableCell>
+                  <TableCell className="w-1/2!">{subject.frequencia}</TableCell>
                 </TableRow>
               </TableBody>
             </Table>

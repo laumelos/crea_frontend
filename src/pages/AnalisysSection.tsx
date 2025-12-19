@@ -28,9 +28,9 @@ export default function AnalisysSection(){
       analiseId
     }))
   };
-/* 
+
   const response = await fetch(
-    "http://10.220.2.148:8080/aprovia/api/aproveitamento/aprovadas",
+    "http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento/aprovadas",
     {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -40,7 +40,7 @@ export default function AnalisysSection(){
 
   if (!response.ok) {
     console.error("Erro:", await response.text());
-  }*/
+  }
 
   setIsModalOpen(true);
 

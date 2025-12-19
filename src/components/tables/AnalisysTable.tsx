@@ -158,7 +158,7 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
           ) : (
             <TableRow>
               <TableCell colSpan={6} className="text-center! py-8 text-primary-300">
-                <p>Nenhuma solicitação encontrada. Tente aplicar outros filtros!</p>
+                <p>Nenhuma análise encontrada. Tente novamente!</p>
               </TableCell>
             </TableRow>
             
