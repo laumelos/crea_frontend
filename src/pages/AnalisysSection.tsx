@@ -21,22 +21,21 @@ export default function AnalisysSection(){
   const id = Number(searchParams?.get("id"));
   const selectedRequest = data.find((item) => item.id === id);
 
-  function getTodayBR() {
-    const today = new Date();
+if (!selectedRequest) {
+  return null;
+}
 
-    const day = String(today.getDate()).padStart(2, "0");
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const year = today.getFullYear();
+function parseDateOnly(dateString?: string | null) {
+  if (!dateString) return null;
 
-    return `${day}/${month}/${year}`;
-  }
+  const [year, month, day] = dateString.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
 
 
-  function formatISOToBR(dateString?: string) {
-  if (!dateString) return "-";
-
-  const [year, month, day] = dateString.split("-");
-  return `${day}/${month}/${year}`;
+function formatDateBR(date: Date | null) {
+  if (!date) return "-";
+  return date.toLocaleDateString("pt-BR");
 }
 
 
@@ -91,10 +90,12 @@ export default function AnalisysSection(){
           nome: selectedRequest?.nomeAluno ?? "Solicitação",
           curso: selectedRequest?.cursoDestino ?? "Curso não informado",
           disciplinas: selected?.length ?? 0,
-          solicitacao: formatISOToBR(selectedRequest?.dataSolicitacao ?? "Data da solicitação"),
-          conferencia: getTodayBR(),
+          solicitacao: formatDateBR(
+            parseDateOnly(selectedRequest.dataSolicitacao)
+          ),
+          conferencia: formatDateBR(new Date()),
         }}
-/>
+        />
       </div>
     );
 }
