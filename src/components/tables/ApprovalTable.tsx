@@ -48,13 +48,20 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
   const requests = data.map((item) => ({
      id: item.id,
     nomeAluno: item.nomeAluno,
-    cursoDestino: item.cursoDestino,
+    cursoDestino: capitalizeFirstLetter(item.cursoDestino),
     dataSolicitacao: (new Date(item.dataSolicitacao + "T00:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" })),
     dataAnalise: (new Date(item.dataAnalise + "T00:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" })),
     analise: item.status.toLowerCase() !== "pendente",
     status: mapStatusSolicitacao(item.status),
 
   }));
+
+  function capitalizeFirstLetter(text: string) {
+  if (!text) return text;
+  const lower = text.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}
+
 
   //ocultar solicitações em processamento
   function hasValidName(nome?: string) {

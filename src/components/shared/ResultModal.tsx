@@ -16,8 +16,8 @@ interface InfoData {
   nome: string;
   curso: string;
   disciplinas: number;
-  solicitacao: Date;
-  conferencia: Date;
+  solicitacao: string;
+  conferencia: string;
 }
 
 interface ResultModalProps {
@@ -48,13 +48,6 @@ export default function ResultModal({
 
     const isError = type === "error";
 
-const formattedDataSolicitacao = (infoData?.solicitacao.toString() === 'Invalid Date') 
-    ? infoData?.solicitacao // Fallback para o valor original se for inválido
-    : infoData?.solicitacao.toLocaleDateString('pt-BR');
-
-const formattedDataConferencia = (infoData?.conferencia.toString() === 'Invalid Date') 
-    ? infoData?.conferencia // Fallback para o valor original se for inválido
-    : infoData?.conferencia.toLocaleDateString('pt-BR');
   return (
     
     <Dialog 
@@ -104,20 +97,25 @@ const formattedDataConferencia = (infoData?.conferencia.toString() === 'Invalid 
               <span className="text-primary-600">{infoData.disciplinas}</span>
             </div>
             <div className="px-4 py-3 border-b border-primary-100 flex justify-between">
-              <span className="font-medium text-primary-300">
-                Data da solicitação:
-              </span>
-              <span className="text-primary-600">{formattedDataSolicitacao?.toString()}</span>
-            </div>
-            <div className="px-4 py-3 flex justify-between">
-              <span className="font-medium text-primary-300">
-                Data da conferência:
-              </span>
-              <span className="text-primary-600">{formattedDataConferencia?.toString()}</span>
+          <span className="font-medium text-primary-300">
+            Data da solicitação:
+          </span>
+          <span className="text-primary-600">
+            {infoData.solicitacao}
+          </span>
+        </div>
+
+        <div className="px-4 py-3 flex justify-between">
+          <span className="font-medium text-primary-300">
+            Data da conferência:
+          </span>
+          <span className="text-primary-600">
+            {infoData.conferencia}
+          </span>
             </div>
           </div>
         )}
-        {!hasInfoTable ? 
+        {/* {!hasInfoTable ? */}
         <div className="flex flex-col sm:flex-row gap-3 mt-6">
           <button
             onClick={() => {
@@ -145,17 +143,17 @@ const formattedDataConferencia = (infoData?.conferencia.toString() === 'Invalid 
             Novo aproveitamento
           </button>
         </div>
-        : 
-          <Button 
-          label="Baixar relatório"
-          size="sm" 
-          icon 
-          buttonIcon="download" 
-          type="primary"
-          onClick={() => console.log("Baixar relatório")}
-          >
-          </Button>
-        }
+        {/* </DialogContent>: 
+           <Button 
+           label="Baixar relatório"
+           size="sm" 
+           icon 
+           buttonIcon="download" 
+           type="primary"
+           onClick={() => console.log("Baixar relatório")}
+           >
+           </Button>
+        </Dialog>}*/}
       </DialogContent>
     </Dialog>
   );
