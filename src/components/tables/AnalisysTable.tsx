@@ -50,7 +50,10 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
       chEuro: a.chEuro,
       justificativa: a.justificativa ?? 'Nenhuma justificativa fornecida.',
       nota: a.nota,
-      frequencia: a.frequencia,
+       frequencia:
+      a.frequencia === "0" || a.frequencia === null
+        ? 'Frequência não informada'
+        : a.frequencia,
     })) ?? [];
     }, [selectedRequest]);
   const [selected, setSelected] = useState<number[]>([]);
@@ -138,10 +141,11 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
                     {
                       subject.status=="inconclusivo" 
                       ? <Button size="sm" label="Revisar" icon buttonIcon="docSearch" onClick={() => reviewAnalisys(subject.id)}></Button>
-                      : <button><PiFileMagnifyingGlass size={22} className="text-primary-300" onClick={() => reviewAnalisys(subject.id)}/></button>
+                      : <button><PiFileMagnifyingGlass size={22} className="text-primary-300 cursor-pointer" onClick={() => reviewAnalisys(subject.id)}/></button>
                     }
                     <input
                       type="checkbox"
+                      className="cursor-pointer"
                       checked={selected.includes(subject.id)}
                       onChange={() => toggleSelect(subject.id)}
                     />
