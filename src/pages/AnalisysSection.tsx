@@ -21,6 +21,25 @@ export default function AnalisysSection(){
   const id = Number(searchParams?.get("id"));
   const selectedRequest = data.find((item) => item.id === id);
 
+  function getTodayBR() {
+    const today = new Date();
+
+    const day = String(today.getDate()).padStart(2, "0");
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const year = today.getFullYear();
+
+    return `${day}/${month}/${year}`;
+  }
+
+
+  function formatISOToBR(dateString?: string) {
+  if (!dateString) return "-";
+
+  const [year, month, day] = dateString.split("-");
+  return `${day}/${month}/${year}`;
+}
+
+
   async function handleConfirm() {
 
   const body = {
@@ -72,8 +91,8 @@ export default function AnalisysSection(){
           nome: selectedRequest?.nomeAluno ?? "Solicitação",
           curso: selectedRequest?.cursoDestino ?? "Curso não informado",
           disciplinas: selected?.length ?? 0,
-          solicitacao: new Date(selectedRequest?.dataSolicitacao ?? "Data da solicitação"),
-          conferencia: new Date(selectedRequest?.dataAnalise ?? "Data da análise"),
+          solicitacao: formatISOToBR(selectedRequest?.dataSolicitacao ?? "Data da solicitação"),
+          conferencia: getTodayBR(),
         }}
 />
       </div>
