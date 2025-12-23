@@ -1,4 +1,3 @@
-"use client"
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import "./globals.css";
@@ -27,11 +26,11 @@ export default function RootLayout({
         className={`${dmSans.variable} font-sans antialiased flex w-full h-screen bg-primary-200`}
         cz-shortcut-listen="true"
       >
-        <ApprovalPageProvider>
-          <ApprovalProvider>
+        {/* <ApprovalPageProvider>
+          <ApprovalProvider> */}
             {children}
-          </ApprovalProvider>
-        </ApprovalPageProvider>
+          {/* </ApprovalProvider>
+        </ApprovalPageProvider> */}
       </body>
     </html>
   );
