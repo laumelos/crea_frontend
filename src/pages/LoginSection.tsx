@@ -31,7 +31,7 @@ export default function LoginPage () {
                 password: password
             });
             const token = response.data.token;
-            const tokenName = process.env.NEXT_PUBLIC_TOKEN_NAME as string
+            const tokenName = "aprovia.token"
             Cookies.set(tokenName, token)
             router.push("/");
         } catch (err) {
