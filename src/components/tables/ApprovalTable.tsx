@@ -45,22 +45,31 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
   router.push(`/analiseDeDisciplina?id=${id}`);
 }
 
-  const requests = data.map((item) => ({
-     id: item.id,
-    nomeAluno: item.nomeAluno,
-    cursoDestino: capitalizeFirstLetter(item.cursoDestino),
-    dataSolicitacao: (new Date(item.dataSolicitacao + "T00:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" })),
-    dataAnalise: (new Date(item.dataAnalise + "T00:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" })),
-    analise: item.status.toLowerCase() !== "pendente",
-    status: mapStatusSolicitacao(item.status),
+  function parseDateOnly(dateString?: string | null) {
+  if (!dateString) return null;
 
-  }));
+  const [year, month, day] = dateString.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+
+
+const requests = data.map((item) => ({
+  id: item.id,
+  nomeAluno: item.nomeAluno,
+  cursoDestino: capitalizeFirstLetter(item.cursoDestino),
+  dataSolicitacao: parseDateOnly(item.dataSolicitacao),
+  dataAnalise: parseDateOnly(item.dataAnalise),
+  analise: item.status.toLowerCase() !== "pendente",
+  status: mapStatusSolicitacao(item.status),
+}));
+
 
   function capitalizeFirstLetter(text: string) {
-  if (!text) return text;
-  const lower = text.toLowerCase();
-  return lower.charAt(0).toUpperCase() + lower.slice(1);
-}
+    if (!text) return text;
+    const lower = text.toLowerCase();
+    return lower.charAt(0).toUpperCase() + lower.slice(1);
+  }
 
 
   //ocultar solicitações em processamento
@@ -87,17 +96,19 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
     r.nomeAluno.toLowerCase().includes(term)
   );
 }
-filteredRequests.sort((a, b) => {
-  const field = filters.orderBy === "requestDate"
-    ? "dataSolicitacao"
-    : "dataAnalise";
 
-  const dateA = new Date(a[field]); 
-  const dateB = new Date(b[field]);
+filteredRequests.sort((a, b) => {
+  const field =
+    filters.orderBy === "requestDate"
+      ? "dataSolicitacao"
+      : "dataAnalise";
+
+  const timeA = a[field]?.getTime() ?? 0;
+  const timeB = b[field]?.getTime() ?? 0;
 
   return filters.orderDirection === "desc"
-    ? dateB.getTime() - dateA.getTime()
-    : dateA.getTime() - dateB.getTime();
+    ? timeB - timeA
+    : timeA - timeB;
 });
 
   useEffect(() => {
@@ -140,8 +151,16 @@ filteredRequests.sort((a, b) => {
               <TableRow key={index} className="hover:bg-gray-50 transition-colors">
                 <TableCell className="font-medium">{request.nomeAluno}</TableCell>
                 <TableCell>{request.cursoDestino}</TableCell>
-                <TableCell>{request.dataSolicitacao}</TableCell>
-                <TableCell>{request.dataAnalise}</TableCell>
+                <TableCell>  
+                  {request.dataSolicitacao
+                  ? request.dataSolicitacao.toLocaleDateString("pt-BR")
+                  : "-"}
+                </TableCell>
+                <TableCell>
+                  {request.dataAnalise
+                  ? request.dataAnalise.toLocaleDateString("pt-BR")
+                  : "-"}
+                </TableCell>
                 <TableCell>
                   <StatusTag status={request.status?.toLowerCase() as StatusSolicitacao} />
                 </TableCell>
