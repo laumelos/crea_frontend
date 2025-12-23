@@ -4,14 +4,14 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 export default async function Dashboard() {
-  // const cookieStore = await cookies();
-  // const token = cookieStore.get(
-  //   process.env.NEXT_PUBLIC_TOKEN_NAME as string
-  // )?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get(
+    process.env.NEXT_PUBLIC_TOKEN_NAME as string
+  )?.value;
 
-  // if (!token) {
-  //   redirect("/login");
-  // }
+  if (!token) {
+    redirect("/login");
+  }
 
   let data = {
     PENDENTE: 0,
@@ -21,20 +21,22 @@ export default async function Dashboard() {
   let error: string | null = null;
 
   try {
-    const result = await api.get(
-      "http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento/contagem-status",
+    const result = await fetch(
+      "http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento/contagem-status", 
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
     );
 
-    if (result.status === 401) {
-      redirect("/login");
-    }
-
-    if (result.data) {
-      data = result.data;
+    if (result.ok) {
+      data = await result.json();
     } else {
       error = "Erro ao carregar os dados. Verifique sua autenticação.";
     }
   } catch (err) {
+    console.log(err)
     console.error("Erro no Dashboard:", err);
     error = "Erro ao carregar os dados. Tente recarregar a página.";
   }

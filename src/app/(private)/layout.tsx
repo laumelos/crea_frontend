@@ -1,12 +1,21 @@
 import Sidebar from "@/components/shared/layout/Sidebar";
 import Footer from "@/components/shared/layout/Footer";
 import { ApprovalPageProvider } from "@/context/ApprovalPageContext";
+import { isAuthenticated } from "@/infra/http/auth"
+import { redirect } from "next/navigation";
 
-export default function Privatelayout({
+export default async function Privatelayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  const auth = await isAuthenticated()
+
+  if(!auth){
+    return redirect("/login")
+  }
+
   return (
     <ApprovalPageProvider>
       <Sidebar />
