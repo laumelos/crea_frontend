@@ -1,3 +1,4 @@
+import { api } from "@/infra/http/api";
 import DashboardPage from "@/pages/DashboardSection";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -20,24 +21,16 @@ export default async function Dashboard() {
   let error: string | null = null;
 
   try {
-    const result = await fetch(
+    const result = await api.get(
       "http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento/contagem-status",
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        cache: "no-store",
-      }
     );
 
     if (result.status === 401) {
       redirect("/login");
     }
 
-    if (result.ok) {
-      const response = await result.json();
-      data = response;
+    if (result.data) {
+      data = result.data;
     } else {
       error = "Erro ao carregar os dados. Verifique sua autenticação.";
     }
