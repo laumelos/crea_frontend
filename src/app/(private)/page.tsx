@@ -4,15 +4,6 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 export default async function Dashboard() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(
-    process.env.NEXT_PUBLIC_TOKEN_NAME as string
-  )?.value;
-
-  if (!token) {
-    redirect("/login");
-  }
-
   let data = {
     PENDENTE: 0,
     CONCLUIDO: 0,
@@ -25,7 +16,7 @@ export default async function Dashboard() {
       "http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento/contagem-status", 
       {
         headers: {
-          Authorization: `Bearer ${token}`
+          Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhcHJvdmlhLWFwaSIsInN1YiI6IjAwNDAwMiIsImNoYXBhIjoiMDA0MDAyIiwiY29kQ29saWdhZGEiOiIyIiwiZXhwIjoxNzY2NTM1MjkxfQ.HOTLG2BcimBCgGA9bj9QGsEM9NSosID95tLPpcq3N94`
         }
       }
     );
