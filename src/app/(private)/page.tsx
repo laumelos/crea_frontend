@@ -1,7 +1,5 @@
-import { api } from "@/infra/http/api";
 import DashboardPage from "@/pages/DashboardSection";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { kyApi } from "@/infra/http/ky-api";
 
 export default async function Dashboard() {
   let data = {
@@ -12,13 +10,8 @@ export default async function Dashboard() {
   let error: string | null = null;
 
   try {
-    const result = await fetch(
-      "http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento/contagem-status", 
-      {
-        headers: {
-          Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhcHJvdmlhLWFwaSIsInN1YiI6IjAwNDAwMiIsImNoYXBhIjoiMDA0MDAyIiwiY29kQ29saWdhZGEiOiIyIiwiZXhwIjoxNzY2NTM1MjkxfQ.HOTLG2BcimBCgGA9bj9QGsEM9NSosID95tLPpcq3N94`
-        }
-      }
+    const result = await kyApi.get(
+      "aproveitamento/contagem-status", 
     );
 
     if (result.ok) {
