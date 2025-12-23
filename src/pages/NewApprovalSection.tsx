@@ -11,6 +11,7 @@ import  ResultModal  from "@/components/shared/ResultModal"
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import {api} from "@/infra/http/api"
+import { kyApi } from "@/infra/http/ky-api";
 
 interface FileUpload {
   id: string;
@@ -62,9 +63,9 @@ export default function NovoAproveitamentoSection() {
   const buscarCursos = async () => {
     try {
       setLoadingCursos(true);
-      const response = await api.get<CursoData[]>("http://omega.ceuma.edu.br:8080/aprovia/api/coordenador/cursos");
+      const response = await kyApi.get<CursoData[]>("coordenador/cursos").json();
       
-      setCursosData(response.data);
+      setCursosData(response);  
     } catch (error) {
       console.error("Erro ao buscar cursos:", error);
       setUploadError("Erro ao carregar cursos");
