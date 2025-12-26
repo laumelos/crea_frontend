@@ -32,7 +32,9 @@ export default function LoginPage () {
             });
             const token = response.data.token;
             const tokenName = "aprovia.token"
-            Cookies.set(tokenName, token)
+            Cookies.set(tokenName, token, { 
+                expires: 1 
+            });
             router.push("/");
         } catch (err) {
             console.error("Login error:", err);
