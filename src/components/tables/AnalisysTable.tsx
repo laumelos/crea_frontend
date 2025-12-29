@@ -116,8 +116,8 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
       <Table>
         <TableHeader className="bg-gray-50">
           <TableRow>
-            <TableHead>Disciplina Euro</TableHead>
             <TableHead>Disciplina IES origem</TableHead>
+            <TableHead>Disciplina Euro</TableHead>
             <TableHead>CH (%)</TableHead>
             <TableHead>Ementa (%)</TableHead>
             <TableHead>Status</TableHead>
@@ -130,10 +130,10 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
             subjects.map((subject) => (
               <React.Fragment key={subject.id}>
                 <TableRow className="hover:bg-primary-50 transition-colors">
-                  <TableCell className="font-medium">{subject.disciplinaEuro}</TableCell>
                   <TableCell>{subject.disciplineOrigem}</TableCell>
-                  <TableCell>{subject.percentualCompativelEmenta}%</TableCell>
+                  <TableCell className="font-medium">{subject.disciplinaEuro}</TableCell>
                   <TableCell>{subject.percentualCompativelCh}%</TableCell>
+                  <TableCell>{subject.percentualCompativelEmenta}%</TableCell>
                   <TableCell>
                     <StatusTag status={subject.status}/>
                   </TableCell>
