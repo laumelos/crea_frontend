@@ -13,7 +13,7 @@ export default async function Privatelayout({
   const auth = await isAuthenticated()
 
   if(!auth){
-    return redirect("/login")
+    return redirect("/")
   }
 
   return (

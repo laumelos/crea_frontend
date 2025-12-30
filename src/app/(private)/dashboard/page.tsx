@@ -1,3 +1,4 @@
+// app/dashboard/page.tsx
 import DashboardPage from "@/pages/DashboardSection";
 import { kyApi } from "@/infra/http/ky-api";
 
@@ -10,9 +11,7 @@ export default async function Dashboard() {
   let error: string | null = null;
 
   try {
-    const result = await kyApi.get(
-      "aproveitamento/contagem-status", 
-    );
+    const result = await kyApi.get("aproveitamento/contagem-status");
 
     if (result.ok) {
       data = await result.json();
@@ -20,7 +19,7 @@ export default async function Dashboard() {
       error = "Erro ao carregar os dados. Verifique sua autenticação.";
     }
   } catch (err) {
-    console.log(err)
+    console.log(err);
     console.error("Erro no Dashboard:", err);
     error = "Erro ao carregar os dados. Tente recarregar a página.";
   }

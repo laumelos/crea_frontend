@@ -35,9 +35,8 @@ export default function LoginPage () {
             Cookies.set(tokenName, token, { 
                 expires: 1 
             });
-            router.push("/");
+            router.push("/dashboard");
         } catch (err) {
-            console.error("Login error:", err);
             if (axios.isAxiosError(err)) {
                 setError(err.response?.data?.message || "Erro no login. Verifique suas credenciais.");
             } else {
