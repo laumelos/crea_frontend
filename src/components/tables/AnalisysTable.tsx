@@ -40,7 +40,7 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
     return selectedRequest?.analises?.map((a) => ({
       id: a.id,
       disciplineOrigem: a.disciplineOrigem,
-      disciplinaEuro: a.disciplinaEuro,
+      disciplinaEuro: a.disciplinaEuro ?? "-",
       percentualCompativelEmenta: a.percentualCompativelEmenta,
       percentualCompativelCh: a.percentualCompativelCh,
       status: mapStatusAnalise(a.status),       
