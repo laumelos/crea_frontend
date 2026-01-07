@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import "./globals.css";
-import { ApprovalPageProvider } from "@/context/ApprovalPageContext";
-import { ApprovalProvider } from "@/context/ApprovalContext";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -26,11 +24,7 @@ export default function RootLayout({
         className={`${dmSans.variable} font-sans antialiased flex w-full h-screen bg-primary-200`}
         cz-shortcut-listen="true"
       >
-        <ApprovalPageProvider>
-          <ApprovalProvider>
-            {children}
-          </ApprovalProvider>
-        </ApprovalPageProvider>
+        {children}
       </body>
     </html>
   );

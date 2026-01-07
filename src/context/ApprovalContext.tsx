@@ -33,6 +33,7 @@ interface AprovacoesContextType {
   data: Solicitacao[];
   loading: boolean;
   error: string | null;
+  refetch: () => Promise<void>;
 }
 
 const AprovacoesContext = createContext<AprovacoesContextType | undefined>(undefined);
@@ -42,24 +43,25 @@ export function ApprovalProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        setLoading(true);
-        const response = await api.get<Solicitacao[]>("http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento");
-        const result = await response.data
-        setData(result);
-      } catch {
-        setError("Erro ao carregar solicitações");
-      } finally {
-        setLoading(false);
-      }
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await api.get<Solicitacao[]>("http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento");
+      setData(response.data);
+    } catch {
+      setError("Erro ao carregar solicitações");
+    } finally {
+      setLoading(false);
     }
-      fetchData();
+  };
+
+  useEffect(() => {
+    fetchData();
   }, []);
 
   return (
-    <AprovacoesContext.Provider value={{ data, loading, error }}>
+    <AprovacoesContext.Provider value={{ data, loading, error, refetch: fetchData }}>
       {children}
     </AprovacoesContext.Provider>
   );
