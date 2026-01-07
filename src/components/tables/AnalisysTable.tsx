@@ -132,8 +132,16 @@ export function AnalisysTable({ onCountChange, onSelectionChange }: AnalisysTabl
                 <TableRow className="hover:bg-primary-50 transition-colors">
                   <TableCell>{subject.disciplineOrigem}</TableCell>
                   <TableCell className="font-medium">{subject.disciplinaEuro}</TableCell>
-                  <TableCell>{subject.percentualCompativelCh}%</TableCell>
-                  <TableCell>{subject.percentualCompativelEmenta}%</TableCell>
+                  <TableCell>
+                    {subject.percentualCompativelCh !== null && subject.percentualCompativelCh !== undefined && subject.percentualCompativelCh !== ''
+                      ? `${Math.floor(Number(subject.percentualCompativelCh))}%`
+                      : '-'}
+                  </TableCell>
+                  <TableCell>
+                    {subject.percentualCompativelEmenta !== null && subject.percentualCompativelEmenta !== undefined && subject.percentualCompativelEmenta !== ''
+                      ? `${Math.floor(Number(subject.percentualCompativelEmenta))}%`
+                      : '-'}
+                  </TableCell>
                   <TableCell>
                     <StatusTag status={subject.status}/>
                   </TableCell>
