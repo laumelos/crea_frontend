@@ -5,17 +5,20 @@ import {ApprovalTable} from "@/components/tables/ApprovalTable";
 import PageHeader from "@/components/shared/layout/PageHeader";
 import {Toolbar} from "@/components/ui/Toolbar";
 import { useApprovalPage } from "@/context/ApprovalPageContext";
+import { useApproval } from "@/context/ApprovalContext";
 import { useRouter } from "next/navigation";
 
 export default function ApprovalHistorySection() {
     const [count, setCount] = useState(0);
     const { setCurrentPage } = useApprovalPage();
     const { setCurrentRequestId } = useApprovalPage();
+    const { refetch } = useApproval();
     const router = useRouter();
 
     useEffect(() => {
       setCurrentPage("history");
-    }, [setCurrentPage]);
+      refetch();
+    }, []);
 
     function handleSelectRequest(id: number) {
     setCurrentRequestId(id);

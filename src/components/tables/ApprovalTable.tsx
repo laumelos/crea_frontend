@@ -21,6 +21,7 @@ import { useApproval } from "@/context/ApprovalContext";
 import loadingGif from "@/assets/loading.gif"
 import Image from 'next/image';
 import { mapStatusSolicitacao, StatusSolicitacao } from "@/types/aprovia";
+import { api } from "@/infra/http/api";
 
 
 interface ApprovalTableProps {
@@ -43,6 +44,27 @@ export function ApprovalTable({ filters, onCountChange }: ApprovalTableProps) {
   function handleSelectRequest(id: number) {
   setCurrentRequestId(id);
   router.push(`/analiseDeDisciplina?id=${id}`);
+}
+
+async function handleDownloadReport(id: number) {
+  try {
+    const response = await api.get(`/relatorio/aproveitamento/${id}`, {
+      responseType: 'blob',
+    });
+
+    const blob = new Blob([response.data], { type: 'application/docx' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `relatorio-aproveitamento-${id}.docx`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  } catch (error) {
+    console.error('Erro ao baixar relatório:', error);
+    alert('Erro ao baixar o relatório. Por favor, tente novamente.');
+  }
 }
 
   function parseDateOnly(dateString?: string | null) {
@@ -166,11 +188,11 @@ filteredRequests.sort((a, b) => {
                 </TableCell>
                 <TableCell className="text-right">
                   {
-                    currentPage == "approval" 
-                  ? <Button label="Analisar" size="sm" icon buttonIcon="search" 
+                    currentPage == "approval"
+                  ? <Button label="Analisar" size="sm" icon buttonIcon="search"
                     onClick={() => handleSelectRequest(request.id)}/>
-                  : <Button label="Baixar relatório" size="sm" icon buttonIcon="download" type="secondary"
-                  onClick={() => (console.log("download"))}/>
+                  : <Button label="Baixar relatório" size="sm" icon buttonIcon="download" 
+                  onClick={() => handleDownloadReport(request.id)}/>
                   }
                   </TableCell>
               </TableRow>
