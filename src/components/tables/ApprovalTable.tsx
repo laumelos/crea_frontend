@@ -78,7 +78,7 @@ async function handleDownloadReport(id: number) {
 
 const requests = data.map((item) => ({
   id: item.id,
-  nomeAluno: item.nomeAluno,
+  nomeAluno: capitalizeWords(item.nomeAluno),
   cursoDestino: capitalizeFirstLetter(item.cursoDestino),
   dataSolicitacao: parseDateOnly(item.dataSolicitacao),
   dataAnalise: parseDateOnly(item.dataAnalise),
@@ -91,6 +91,15 @@ const requests = data.map((item) => ({
     if (!text) return text;
     const lower = text.toLowerCase();
     return lower.charAt(0).toUpperCase() + lower.slice(1);
+  }
+
+  function capitalizeWords(text: string) {
+    if (!text) return text;
+    return text
+      .toLowerCase()
+      .split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
   }
 
 
