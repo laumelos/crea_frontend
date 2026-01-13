@@ -49,10 +49,10 @@ function formatDateBR(date: Date | null) {
   };
 
   const response = await api.put(
-    "http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento/aprovadas",
-    
+    "/aproveitamento/aprovadas",
+
      body
-    
+
   );
 
   setIsModalOpen(true);

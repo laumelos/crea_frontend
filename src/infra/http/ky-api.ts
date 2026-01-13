@@ -4,7 +4,7 @@ import type { CookiesFn } from "cookies-next/server"
 import cookiesNext from "cookies-next"
 
 export const kyApi = ky.create({
-    prefixUrl: "http://omega.ceuma.edu.br:8080/aprovia/api",
+    prefixUrl: process.env.NEXT_PUBLIC_API_URL,
     hooks: {
         beforeRequest: [
             async (request) => {
