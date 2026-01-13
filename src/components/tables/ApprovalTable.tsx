@@ -22,6 +22,7 @@ import loadingGif from "@/assets/loading.gif"
 import Image from 'next/image';
 import { mapStatusSolicitacao, StatusSolicitacao } from "@/types/aprovia";
 import { api } from "@/infra/http/api";
+import { capitalizeWords } from "@/utils/capitalizeString";
 
 
 interface ApprovalTableProps {
@@ -79,7 +80,7 @@ async function handleDownloadReport(id: number) {
 const requests = data.map((item) => ({
   id: item.id,
   nomeAluno: capitalizeWords(item.nomeAluno),
-  cursoDestino: capitalizeFirstLetter(item.cursoDestino),
+  cursoDestino: capitalizeWords(item.cursoDestino),
   dataSolicitacao: parseDateOnly(item.dataSolicitacao),
   dataAnalise: parseDateOnly(item.dataAnalise),
   analise: item.status.toLowerCase() !== "pendente",
@@ -87,20 +88,6 @@ const requests = data.map((item) => ({
 }));
 
 
-  function capitalizeFirstLetter(text: string) {
-    if (!text) return text;
-    const lower = text.toLowerCase();
-    return lower.charAt(0).toUpperCase() + lower.slice(1);
-  }
-
-  function capitalizeWords(text: string) {
-    if (!text) return text;
-    return text
-      .toLowerCase()
-      .split(' ')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
-  }
 
 
   //ocultar solicitações em processamento
