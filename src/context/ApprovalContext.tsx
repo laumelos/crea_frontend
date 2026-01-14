@@ -47,7 +47,7 @@ export function ApprovalProvider({ children }: { children: ReactNode }) {
     try {
       setLoading(true);
       setError(null);
-      const response = await api.get<Solicitacao[]>("/aproveitamento");
+      const response = await api.get<Solicitacao[]>("http://omega.ceuma.edu.br:8080/aprovia/api/aproveitamento");
       setData(response.data);
     } catch {
       setError("Erro ao carregar solicitações");
