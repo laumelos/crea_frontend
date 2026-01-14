@@ -7,7 +7,7 @@ export const api = axios.create({
 })
 api.interceptors.request.use(
     async (config) => {
-        const token = Cookies.get(process.env.NEXT_PUBLIC_TOKEN_NAME!)
+        const token = Cookies.get("aprovia.token")
         if (token) {
             config.headers.Authorization = `Bearer ${token}`
         }

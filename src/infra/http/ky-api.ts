@@ -16,7 +16,7 @@ export const kyApi = ky.create({
                     cookieStore = serverCookies
                 }
 
-                const token = await cookiesNext.getCookie(process.env.NEXT_PUBLIC_TOKEN_NAME!, {
+                const token = await cookiesNext.getCookie("aprovia.token", {
                     cookies: cookieStore
                 })
 
