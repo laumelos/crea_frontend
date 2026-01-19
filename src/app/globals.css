@@ -79,6 +79,9 @@ table td, table th {
   text-align: start !important;
   text-wrap: nowrap;
   width: 100%;
+  max-width: 24rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
   text-overflow: ellipsis;
   cursor: default;
 }
